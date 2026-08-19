@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: berzah-servisi
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: bash build.sh
+    startCommand: bash start.sh
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11

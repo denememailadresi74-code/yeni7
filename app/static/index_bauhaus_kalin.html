@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BERZAH — Mercü'l-Bahreyn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kagit:#F2EDE3;
+  --kagit-2:#E7E0D2;
+  --murekkep:#14110F;
+  --kirmizi:#E0301E;
+  --mavi:#1B4FA0;
+  --sari:#F2B705;
+  --turkuaz:#1E9E8A;
+  --cizgi:3px solid var(--murekkep);
+  --golge:6px 6px 0 var(--murekkep);
+  --golge-kucuk:4px 4px 0 var(--murekkep);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--kagit);color:var(--murekkep);
+  font-family:"Space Grotesk",system-ui,sans-serif;font-size:16px;line-height:1.55;
+  background-image:
+    linear-gradient(rgba(20,17,15,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(20,17,15,.045) 1px,transparent 1px);
+  background-size:26px 26px;
+}
+.kap{max-width:980px;margin:0 auto;padding:0 18px 90px}
+
+/* ---------- başlık ---------- */
+.serlevha{margin:34px 0 26px;border:var(--cizgi);background:var(--murekkep);
+  color:var(--kagit);box-shadow:var(--golge);position:relative;overflow:hidden}
+.serlevha-ic{padding:30px 26px;position:relative;z-index:2}
+h1{font-family:"Archivo Black",sans-serif;font-size:clamp(40px,11vw,80px);
+  line-height:.88;margin:0;letter-spacing:-.03em;text-transform:uppercase}
+.altbaslik{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--sari);margin-top:12px}
+.ayet{max-width:520px;margin:18px 0 0;font-size:15px;line-height:1.6;
+  color:rgba(242,237,227,.82)}
+.ayet cite{display:block;font-style:normal;font-family:"JetBrains Mono",monospace;
+  font-size:10px;letter-spacing:.22em;color:var(--turkuaz);margin-top:8px}
+.sekiller{position:absolute;top:0;right:0;height:100%;width:210px;z-index:1;opacity:.95}
+
+/* ---------- bloklar ---------- */
+.blok{border:var(--cizgi);background:var(--kagit);box-shadow:var(--golge);
+  margin-top:26px}
+.blok-bas{border-bottom:var(--cizgi);padding:11px 18px;
+  font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.24em;
+  text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.blok-bas .no{font-family:"Archivo Black",sans-serif;font-size:15px;letter-spacing:0;
+  background:var(--murekkep);color:var(--kagit);
+  width:26px;height:26px;display:grid;place-items:center;flex-shrink:0}
+.bas-kirmizi{background:var(--kirmizi);color:var(--kagit)}
+.bas-mavi{background:var(--mavi);color:var(--kagit)}
+.bas-sari{background:var(--sari)}
+.bas-turkuaz{background:var(--turkuaz);color:var(--kagit)}
+.blok-ic{padding:20px 18px}
+
+/* ---------- form ---------- */
+.izgara{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px}
+.etiket{display:block;font-family:"JetBrains Mono",monospace;font-size:10px;
+  letter-spacing:.14em;text-transform:uppercase;margin-bottom:5px}
+input,select{width:100%;padding:11px 12px;border:2px solid var(--murekkep);
+  background:#fff;color:var(--murekkep);font-size:16px;border-radius:0;
+  font-family:"Space Grotesk",sans-serif}
+input[type=date],input[type=time],input[type=number]{font-family:"JetBrains Mono",monospace;font-size:15px}
+input:focus,select:focus{outline:none;box-shadow:var(--golge-kucuk);
+  transform:translate(-2px,-2px)}
+.ipucu{font-size:14px;margin:14px 0 0;line-height:1.5}
+details.ek{margin-top:18px;border-top:2px dashed var(--murekkep);padding-top:15px}
+details.ek summary{cursor:pointer;font-family:"JetBrains Mono",monospace;font-size:11px;
+  letter-spacing:.18em;text-transform:uppercase;list-style:none}
+details.ek summary::-webkit-details-marker{display:none}
+details.ek summary::before{content:"▸ "}
+details.ek[open] summary::before{content:"▾ "}
+details.ek .izgara{margin-top:16px}
+
+button.hesapla{width:100%;margin-top:20px;padding:17px;cursor:pointer;
+  border:var(--cizgi);background:var(--kirmizi);color:#fff;box-shadow:var(--golge-kucuk);
+  font-family:"Archivo Black",sans-serif;font-size:15px;letter-spacing:.16em;
+  text-transform:uppercase;transition:transform .12s,box-shadow .12s}
+button.hesapla:hover{transform:translate(-2px,-2px);box-shadow:var(--golge)}
+button.hesapla:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--murekkep)}
+button.hesapla:disabled{background:var(--kagit-2);color:var(--murekkep);cursor:wait}
+button.hesapla:focus-visible{outline:4px solid var(--mavi);outline-offset:3px}
+
+.onizleme{margin-top:15px;padding:12px 14px;border:2px solid var(--murekkep);
+  background:var(--turkuaz);color:#fff;font-family:"JetBrains Mono",monospace;
+  font-size:12.5px;line-height:1.65}
+.onizleme.uyari{background:var(--kirmizi)}
+.onizleme .u{display:block;margin-top:7px;font-family:"Space Grotesk",sans-serif;
+  font-size:13px;line-height:1.45;border-top:1px solid rgba(255,255,255,.4);padding-top:6px}
+.durum{margin-top:15px;padding:13px 15px;border:2px solid var(--murekkep);
+  background:var(--sari);font-size:15px}
+.durum.hata{background:var(--kirmizi);color:#fff}
+
+/* ---------- sonuç ---------- */
+#sonuc{display:none;margin-top:34px}
+
+/* hüküm — numaralı okuma protokolü */
+.hukum{display:grid;gap:0}
+.hsatir{display:grid;grid-template-columns:44px 96px 1fr;align-items:stretch;
+  border-bottom:2px solid var(--murekkep)}
+.hsatir:last-child{border-bottom:none}
+.hsatir .n{font-family:"Archivo Black",sans-serif;font-size:17px;display:grid;
+  place-items:center;color:#fff;border-right:2px solid var(--murekkep)}
+.hsatir:nth-child(1) .n{background:var(--sari);color:var(--murekkep)}
+.hsatir:nth-child(2) .n{background:var(--murekkep)}
+.hsatir:nth-child(3) .n{background:var(--kirmizi)}
+.hsatir:nth-child(4) .n{background:var(--turkuaz)}
+.hsatir .rol{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;padding:13px 10px;border-right:2px dashed var(--murekkep);
+  display:flex;align-items:center}
+.hsatir .icerik{padding:13px 14px;font-size:16px;overflow-wrap:anywhere;min-width:0}
+.vurgu{font-family:"JetBrains Mono",monospace;font-weight:600;
+  background:var(--sari);padding:1px 5px}
+
+/* halka */
+svg.halka{width:100%;height:auto;display:block}
+.efsane{display:flex;flex-wrap:wrap;gap:14px;padding:14px 4px 0;
+  border-top:2px solid var(--murekkep);margin-top:12px}
+.efsane span{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.08em;
+  display:flex;align-items:center;gap:6px}
+.nis{width:13px;height:13px;border:2px solid var(--murekkep);flex-shrink:0}
+
+/* kart ızgarası */
+.kartlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(262px,1fr));gap:16px}
+.kart{border:var(--cizgi);background:#fff;box-shadow:var(--golge-kucuk);
+  display:flex;flex-direction:column}
+.kart h3{font-family:"Archivo Black",sans-serif;font-size:14px;margin:0;
+  padding:10px 14px;border-bottom:2px solid var(--murekkep);
+  text-transform:uppercase;letter-spacing:.02em;background:var(--kagit-2)}
+.kart-ic{padding:13px 14px;flex:1}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;
+  border-bottom:1px dotted var(--murekkep);font-size:15px;align-items:baseline}
+.kv:last-child{border-bottom:none}
+.kv b{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;
+  text-align:right;min-width:0;overflow-wrap:anywhere}
+.kart p{margin:10px 0 0;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}
+.usul{font-family:"JetBrains Mono",monospace;font-size:10.5px;line-height:1.5;overflow-wrap:anywhere;
+  margin-top:11px;padding-top:9px;border-top:2px dashed var(--murekkep)}
+
+/* çatal */
+.soru{font-family:"Archivo Black",sans-serif;font-size:clamp(22px,5.2vw,34px);
+  line-height:1.08;margin:0 0 18px;text-transform:uppercase;letter-spacing:-.02em}
+.cift{display:grid;grid-template-columns:1fr 1fr;border:var(--cizgi);margin:18px 0}
+.cift > div{padding:14px}
+.cift .yanlis{background:var(--kirmizi);color:#fff;border-right:3px solid var(--murekkep)}
+.cift .dogru{background:var(--turkuaz);color:#fff}
+.cift .ust{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.16em;
+  text-transform:uppercase;margin-bottom:7px;opacity:.9}
+.duzeltici{overflow-wrap:anywhere;border:2px solid var(--murekkep);border-left:10px solid var(--sari);
+  padding:11px 13px;margin-top:10px;font-size:15px;background:#fff}
+
+/* kütle çubukları */
+.kutle{display:grid;grid-template-columns:112px 1fr 60px;gap:10px;align-items:center;
+  padding:5px 0;font-size:15px}
+.cubuk-yol{height:14px;border:2px solid var(--murekkep);background:#fff;position:relative}
+.cubuk{height:100%;background:var(--mavi)}
+.cubuk.eksi{background:var(--kirmizi)}
+.kutle .deger{font-family:"JetBrains Mono",monospace;font-size:12.5px;text-align:right}
+
+.cizelge{width:100%;border-collapse:collapse;font-size:14px}
+.cizelge th{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.14em;
+  text-transform:uppercase;text-align:left;padding:8px 9px;
+  border-bottom:3px solid var(--murekkep);background:var(--sari)}
+.cizelge td{padding:7px 9px;border-bottom:1px solid rgba(20,17,15,.2)}
+.cizelge td.sayi{font-family:"JetBrains Mono",monospace;font-size:12.5px}
+.sarma{overflow-x:auto}
+
+.terazi{height:16px;border:2px solid var(--murekkep);margin:14px 0 7px;position:relative;
+  background:linear-gradient(90deg,var(--mavi) 0%,var(--kagit-2) 50%,var(--turkuaz) 100%)}
+.ibre{position:absolute;top:-6px;width:5px;height:24px;background:var(--kirmizi);
+  border:2px solid var(--murekkep)}
+.terazi-etiket{display:flex;justify-content:space-between;
+  font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.1em;
+  text-transform:uppercase}
+
+.indir{margin-top:6px;padding:12px 20px;background:var(--sari);
+  border:var(--cizgi);box-shadow:var(--golge-kucuk);cursor:pointer;
+  font-family:"Archivo Black",sans-serif;font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase}
+.indir:hover{transform:translate(-2px,-2px);box-shadow:var(--golge)}
+
+footer{margin-top:44px;border:var(--cizgi);background:var(--kagit-2);
+  padding:17px;font-size:13.5px;line-height:1.6}
+
+@media(max-width:600px){
+  .kap{padding:0 13px 60px}
+  .serlevha-ic{padding:22px 17px}
+  .sekiller{display:none}
+  .blok-ic{padding:16px 14px}
+  .hsatir{grid-template-columns:38px 1fr}
+  .hsatir .rol{border-right:none;border-bottom:2px dashed var(--murekkep);
+    grid-column:2;padding:9px 12px 3px}
+  .hsatir .n{grid-row:span 2}
+  .hsatir .icerik{grid-column:2;padding:8px 12px 13px}
+  .cift{grid-template-columns:1fr}
+  .cift .yanlis{border-right:none;border-bottom:3px solid var(--murekkep)}
+  .kv{flex-direction:column;gap:2px}
+  .kv b{text-align:left}
+  .kutle{grid-template-columns:88px 1fr 52px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ciz{stroke-dasharray:var(--uz);stroke-dashoffset:var(--uz);animation:ciz 1.3s ease-out forwards}
+@keyframes ciz{to{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="kap">
+
+<header class="serlevha">
+  <svg class="sekiller" viewBox="0 0 210 200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+    <circle cx="150" cy="46" r="34" fill="#F2B705"/>
+    <path d="M150 12 A34 34 0 0 1 184 46 L150 46 Z" fill="#E0301E"/>
+    <rect x="112" y="104" width="52" height="52" fill="#1E9E8A"/>
+    <path d="M164 104 L216 104 L164 156 Z" fill="#1B4FA0"/>
+    <circle cx="196" cy="46" r="11" fill="none" stroke="#F2EDE3" stroke-width="3"/>
+  </svg>
+  <div class="serlevha-ic">
+    <h1>Berzah</h1>
+    <div class="altbaslik">Mercü'l-Bahreyn · Kütle Alanı Motoru</div>
+    <p class="ayet">O, iki denizi salıvermiştir; birbirine kavuşurlar. Aralarında bir berzah vardır, birbirine geçip karışmazlar.<cite>Rahmân 19–20</cite></p>
+  </div>
+</header>
+
+<form class="blok" id="form" autocomplete="off">
+  <div class="blok-bas bas-sari"><span class="no">1</span> Doğum verisi</div>
+  <div class="blok-ic">
+    <div class="izgara">
+      <label><span class="etiket">Ad</span><input id="ad" value="Danışan"></label>
+      <label><span class="etiket">Tarih</span><input type="date" id="tarih" value="1990-06-21" required></label>
+      <label><span class="etiket">Saat</span><input type="time" id="saat" value="14:30" required></label>
+      <label><span class="etiket">Doğum yeri</span><select id="sehir"></select></label>
+    </div>
+    <div class="izgara" style="margin-top:14px">
+      <label><span class="etiket">Enlem (K +)</span><input type="number" id="enlem" step="0.0001" value="40.8000" required></label>
+      <label><span class="etiket">Boylam (D +)</span><input type="number" id="boylam" step="0.0001" value="29.4333" required></label>
+      <label><span class="etiket">Saat dilimi</span><select id="tz"></select></label>
+      <label><span class="etiket">Ev sistemi</span>
+        <select id="ev"><option value="P">Placidus</option><option value="W">Whole Sign</option>
+        <option value="K">Koch</option><option value="R">Regiomontanus</option></select></label>
+    </div>
+
+    <div id="tzOnizleme" class="onizleme">Saat dilimi çözülüyor…</div>
+    <p class="ipucu">Saat yuvarlaksa (07:00, 12:30) muhtemelen tahmindir. Ev katmanı ±15 dakikadan sonra güvenilmez; Berzah kararsız denge noktasıdır, girdi hatası çıktıda büyür.</p>
+
+    <details class="ek">
+      <summary>Ek katmanlar</summary>
+      <div class="izgara">
+        <label><span class="etiket">Tam ad (ebced)</span><input id="isim" placeholder="nüfustaki imlâ"></label>
+        <label><span class="etiket">Anne adı</span><input id="anne" placeholder="isteğe bağlı"></label>
+        <label><span class="etiket">Solar Return yılı</span><input type="number" id="sryil" value="2026"></label>
+        <label><span class="etiket">Ofseti elle ez</span><input type="number" id="ofset" step="0.25" placeholder="boş bırakın"></label>
+      </div>
+      <p class="ipucu">Ofseti yalnız saat diliminin yanlış çözüldüğünden eminseniz doldurun. Boş bırakılırsa IANA veritabanı yaz saati tarihçesini kendisi uygular.</p>
+    </details>
+
+    <button class="hesapla" id="btn" type="submit">Alanı hesapla</button>
+    <div class="durum" id="durum" style="display:none"></div>
+  </div>
+</form>
+
+<main id="sonuc"></main>
+
+<footer>
+  Model dili semboliktir. “Kara delik”, “Einstein–Rosen”, “LQC”, “528 Hz” ifadeleri
+  BERZAH’ın biçimsel terminolojisidir; fiziksel nedensellik iddiası taşımaz.
+  Kadim katman ömür, ölüm tarihi veya tıbbî teşhis üretmez.
+</footer>
+</div>
+
+<script>
+const SEHIRLER=[
+["Gebze / Kocaeli",40.8000,29.4333],["Adana",37.0000,35.3213],["Adıyaman",37.7648,38.2786],
+["Afyonkarahisar",38.7507,30.5567],["Ağrı",39.7191,43.0503],["Aksaray",38.3687,34.0370],
+["Amasya",40.6499,35.8353],["Ankara",39.9334,32.8597],["Antalya",36.8969,30.7133],
+["Ardahan",41.1105,42.7022],["Artvin",41.1828,41.8183],["Aydın",37.8560,27.8416],
+["Balıkesir",39.6484,27.8826],["Bartın",41.6344,32.3375],["Batman",37.8812,41.1351],
+["Bayburt",40.2552,40.2249],["Bilecik",40.1451,29.9799],["Bingöl",38.8845,40.4967],
+["Bitlis",38.4006,42.1095],["Bolu",40.7350,31.6061],["Burdur",37.7203,30.2908],
+["Bursa",40.1826,29.0665],["Çanakkale",40.1553,26.4142],["Çankırı",40.6013,33.6134],
+["Çorum",40.5506,34.9556],["Denizli",37.7765,29.0864],["Diyarbakır",37.9144,40.2306],
+["Düzce",40.8438,31.1565],["Edirne",41.6771,26.5557],["Elazığ",38.6810,39.2264],
+["Erzincan",39.7500,39.5000],["Erzurum",39.9000,41.2700],["Eskişehir",39.7767,30.5206],
+["Gaziantep",37.0662,37.3833],["Giresun",40.9128,38.3895],["Gümüşhane",40.4386,39.5086],
+["Hakkâri",37.5744,43.7408],["Hatay / Antakya",36.2023,36.1613],["Iğdır",39.8880,44.0048],
+["Isparta",37.7648,30.5566],["İstanbul",41.0082,28.9784],["İzmir",38.4237,27.1428],
+["Kahramanmaraş",37.5858,36.9371],["Karabük",41.2061,32.6204],["Karaman",37.1759,33.2287],
+["Kars",40.6013,43.0975],["Kastamonu",41.3887,33.7827],["Kayseri",38.7312,35.4787],
+["Kilis",36.7184,37.1212],["Kırıkkale",39.8468,33.5153],["Kırklareli",41.7333,27.2167],
+["Kırşehir",39.1425,34.1709],["Kocaeli / İzmit",40.7654,29.9408],["Konya",37.8746,32.4932],
+["Kütahya",39.4242,29.9833],["Malatya",38.3552,38.3095],["Manisa",38.6191,27.4289],
+["Mardin",37.3212,40.7245],["Mersin",36.8121,34.6415],["Muğla",37.2153,28.3636],
+["Muş",38.9462,41.7539],["Nevşehir",38.6939,34.6857],["Niğde",37.9667,34.6833],
+["Ordu",40.9839,37.8764],["Osmaniye",37.0742,36.2464],["Rize",41.0201,40.5234],
+["Sakarya / Adapazarı",40.7889,30.4053],["Samsun",41.2867,36.3300],["Siirt",37.9333,41.9500],
+["Sinop",42.0231,35.1531],["Sivas",39.7477,37.0179],["Şanlıurfa",37.1591,38.7969],
+["Şırnak",37.4187,42.4918],["Tekirdağ",40.9833,27.5167],["Tokat",40.3167,36.5544],
+["Trabzon",41.0027,39.7168],["Tunceli",39.1079,39.5401],["Uşak",38.6823,29.4082],
+["Van",38.4891,43.4089],["Yalova",40.6500,29.2667],["Yozgat",39.8181,34.8147],
+["Zonguldak",41.4564,31.7987]];
+
+const TZLER=["Europe/Istanbul","Europe/Berlin","Europe/London","Europe/Paris",
+"Europe/Amsterdam","Europe/Vienna","Europe/Moscow","Europe/Athens","Europe/Sofia",
+"Asia/Baku","Asia/Tbilisi","Asia/Tehran","Asia/Baghdad","Asia/Riyadh","Asia/Dubai",
+"Africa/Cairo","America/New_York","America/Chicago","America/Los_Angeles","UTC"];
+
+const sel=document.getElementById("sehir");
+SEHIRLER.forEach((s,i)=>sel.add(new Option(s[0],i)));
+const tzSel=document.getElementById("tz");
+TZLER.forEach(z=>tzSel.add(new Option(z,z)));
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const say=v=>v==null?"—":v;
+
+sel.onchange=()=>{const c=SEHIRLER[+sel.value];
+  $("enlem").value=c[1].toFixed(4);$("boylam").value=c[2].toFixed(4);onizle();};
+
+function girdiTopla(){
+  const [Y,M,D]=$("tarih").value.split("-").map(Number);
+  const [h,mi]=$("saat").value.split(":").map(Number);
+  const g={name:$("ad").value||"Danışan",year:Y,month:M,day:D,hour:h,minute:mi,
+    lat:parseFloat($("enlem").value),lng:parseFloat($("boylam").value),
+    house_system:$("ev").value,months:18,days:365};
+  const of=parseFloat($("ofset").value);
+  if(!isNaN(of))g.tz_offset=of; else g.tz_name=tzSel.value;
+  return g;
+}
+
+let onizleZaman=null;
+async function onizle(){
+  const kutu=$("tzOnizleme");
+  let g; try{g=girdiTopla();}catch(_){return;}
+  if(!g.year||isNaN(g.lat)||isNaN(g.lng)){kutu.textContent="Tarih ve koordinat bekleniyor…";return;}
+  try{
+    const r=await fetch("/api/v1/tz-check",{method:"POST",
+      headers:{"Content-Type":"application/json"},body:JSON.stringify(g)});
+    const d=await r.json();
+    if(!r.ok){kutu.className="onizleme uyari";kutu.textContent=d.detail||"Doğrulanamadı";return;}
+    kutu.className="onizleme"+(d.uyarilar.length?" uyari":"");
+    kutu.innerHTML=`<b>${esc(d.yerel_saat)}</b> yerel → <b>${esc(d.utc_karsiligi)}</b><br>`+
+      `${esc(d.kaynak)}<br>${d.enlem.toFixed(4)}°K &nbsp; ${d.boylam.toFixed(4)}°D`+
+      d.uyarilar.map(u=>`<span class="u">${esc(u)}</span>`).join("");
+  }catch(err){kutu.className="onizleme uyari";kutu.textContent="Doğrulama başarısız: "+err.message;}
+}
+["tarih","saat","enlem","boylam","ofset"].forEach(id=>
+  $(id).addEventListener("input",()=>{clearTimeout(onizleZaman);onizleZaman=setTimeout(onizle,350);}));
+tzSel.addEventListener("change",onizle);
+onizle();
+
+document.getElementById("form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const btn=$("btn"), durum=$("durum");
+  const govde=girdiTopla();
+  govde.sr_year=parseInt($("sryil").value)||null;
+  if($("isim").value.trim())govde.isim=$("isim").value.trim();
+  if($("anne").value.trim())govde.anne=$("anne").value.trim();
+
+  btn.disabled=true;btn.textContent="Alan taranıyor…";
+  durum.style.display="block";durum.className="durum";
+  durum.textContent="Efemeris okunuyor, Φ alanı taranıyor, 360 derece üzerinde denge noktası aranıyor…";
+  try{
+    const r=await fetch("/api/v1/full",{method:"POST",
+      headers:{"Content-Type":"application/json"},body:JSON.stringify(govde)});
+    const d=await r.json();
+    if(!r.ok)throw new Error(d.detail||("Sunucu "+r.status));
+    durum.style.display="none";
+    ciz(d);
+    $("sonuc").style.display="block";
+    $("sonuc").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(err){
+    durum.className="durum hata";
+    durum.textContent="Hesaplanamadı: "+err.message+" — tarih, saat ve konumu kontrol edin.";
+  }finally{btn.disabled=false;btn.textContent="Alanı hesapla";}
+});
+
+/* ============ imza: Φ ALAN HALKASI ============ */
+const BURC=["Koç","Boğa","İkizler","Yengeç","Aslan","Başak","Terazi","Akrep","Yay","Oğlak","Kova","Balık"];
+const UNSUR_RENK=["#E0301E","#1E9E8A","#F2B705","#1B4FA0"]; // ateş toprak hava su
+const GLIF={"Güneş":"☉","Ay":"☽","Merkür":"☿","Venüs":"♀","Mars":"♂","Jüpiter":"♃",
+  "Satürn":"♄","Uranüs":"♅","Neptün":"♆","Plüton":"♇"};
+
+function halka(v2){
+  const CX=200,CY=200,R_DIS=184,R_BURC=158,R_IC=132,R_ORTA=92,GENLIK=35;
+  const P=v2.phi_alani.ornek;
+  const xy=(lon,r)=>{const a=(lon-90)*Math.PI/180;return[CX+r*Math.cos(a),CY+r*Math.sin(a)];};
+  const yay=(lon1,lon2,r1,r2)=>{
+    const [x1,y1]=xy(lon1,r2),[x2,y2]=xy(lon2,r2),[x3,y3]=xy(lon2,r1),[x4,y4]=xy(lon1,r1);
+    return `M${x1},${y1} A${r2},${r2} 0 0 1 ${x2},${y2} L${x3},${y3} A${r1},${r1} 0 0 0 ${x4},${y4} Z`;
+  };
+
+  // 12 burç hücresi — unsur rengiyle kodlanmış (süs değil, bilgi)
+  let kadran="";
+  for(let s=0;s<12;s++){
+    kadran+=`<path d="${yay(s*30,(s+1)*30,R_BURC,R_DIS)}" fill="${UNSUR_RENK[s%4]}" stroke="#14110F" stroke-width="2.5"/>`;
+    const [tx,ty]=xy(s*30+15,(R_BURC+R_DIS)/2);
+    kadran+=`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="9.5" fill="#F2EDE3" text-anchor="middle" dominant-baseline="central" font-family="JetBrains Mono,monospace" font-weight="600">${BURC[s].slice(0,3)}</text>`;
+  }
+
+  // Φ eğrisi: yüksek alan içeri çöker (kuyu), itici kütle dışarı sivrilir
+  const yaricap=p=>R_ORTA+GENLIK*(0.5-p)*2;
+  let yol="";
+  for(let i=0;i<=360;i++){
+    const [x,y]=xy(i,yaricap(P[i%360]));
+    yol+=(i?"L":"M")+x.toFixed(1)+","+y.toFixed(1);
+  }
+  yol+="Z";
+
+  // gezegenler: çakışanları kademeye dağıt
+  const sirali=[...v2.kutleler].sort((a,b)=>a.lon-b.lon);
+  const KADEME=[R_IC+18,R_IC+2,R_IC-14];
+  let sonLon=-99,kat=0,gez="";
+  sirali.forEach(m=>{
+    kat=(m.lon-sonLon<14)?(kat+1)%3:0; sonLon=m.lon;
+    const r=KADEME[kat],[x,y]=xy(m.lon,r);
+    const yc=8+Math.min(4,Math.abs(m.m)*0.55);
+    const [lx,ly]=xy(m.lon,R_BURC-1);
+    gez+=`<line x1="${lx.toFixed(1)}" y1="${ly.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#14110F" stroke-width="1.4"/>`;
+    gez+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${yc.toFixed(1)}" fill="${m.retro?'#E0301E':'#F2EDE3'}" stroke="#14110F" stroke-width="2.5"/>`;
+    gez+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="10.5" fill="${m.retro?'#F2EDE3':'#14110F'}" text-anchor="middle" dominant-baseline="central" font-weight="700">${GLIF[m.gezegen]||"·"}</text>`;
+  });
+
+  const kd=v2.KD.lon, ad=v2.AD.lon, b=v2.berzah;
+  const [kx,ky]=xy(kd,yaricap(P[Math.round(kd)%360]));
+  const [ax,ay]=xy(ad,yaricap(P[Math.round(ad)%360]));
+  let berz="";
+  if(b){
+    const [bx,by]=xy(b.lon,yaricap(P[Math.round(b.lon)%360]));
+    berz=`<rect x="${(bx-8).toFixed(1)}" y="${(by-8).toFixed(1)}" width="16" height="16"
+      fill="#F2B705" stroke="#14110F" stroke-width="3"
+      transform="rotate(45 ${bx.toFixed(1)} ${by.toFixed(1)})"/>`;
+  }
+
+  return `<svg class="halka" viewBox="0 0 400 400" role="img" aria-label="Φ alan halkası: Kara Delik, Ak Delik ve Berzah noktalarının zodyak üzerindeki dağılımı">
+    ${kadran}
+    <circle cx="200" cy="200" r="${R_IC}" fill="none" stroke="#14110F" stroke-width="2" stroke-dasharray="4 5"/>
+    <line x1="${kx.toFixed(1)}" y1="${ky.toFixed(1)}" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="#14110F" stroke-width="2" stroke-dasharray="7 5"/>
+    <path d="${yol}" fill="#E7E0D2" stroke="#14110F" stroke-width="3" class="ciz" style="--uz:1500"/>
+    ${gez}
+    <circle cx="${kx.toFixed(1)}" cy="${ky.toFixed(1)}" r="13" fill="#14110F"/>
+    <circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="14" fill="#F2EDE3" stroke="#14110F" stroke-width="3"/>
+    <circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="6" fill="none" stroke="#14110F" stroke-width="3"/>
+    ${berz}
+  </svg>
+  <div class="efsane">
+    <span><i class="nis" style="background:#14110F;border-radius:50%"></i>Kara Delik — sebep</span>
+    <span><i class="nis" style="background:#F2EDE3;border-radius:50%;box-shadow:inset 0 0 0 2px #F2EDE3,inset 0 0 0 4px #14110F"></i>Ak Delik — şikâyet (çift halka)</span>
+    <span><i class="nis" style="background:#F2B705;transform:rotate(45deg)"></i>Berzah — karar</span>
+    <span><i class="nis" style="background:#F2EDE3;border-radius:50%"></i>Çekici kütle (glifli)</span>
+    <span><i class="nis" style="background:#E0301E;border-radius:50%"></i>İtici (retro)</span>
+  </div>`;
+}
+
+/* ============ yardımcılar ============ */
+const kv=(k,v)=>`<div class="kv"><span>${esc(k)}</span><b>${esc(v)}</b></div>`;
+function kart(baslik,satirlar,metin,usul){
+  return `<div class="kart"><h3>${esc(baslik)}</h3><div class="kart-ic">${satirlar||""}
+    ${metin?`<p>${esc(metin)}</p>`:""}${usul?`<div class="usul">${esc(usul)}</div>`:""}</div></div>`;
+}
+function tablo(basliklar,satirlar){
+  return `<div class="sarma"><table class="cizelge"><thead><tr>${
+    basliklar.map(b=>`<th>${esc(b)}</th>`).join("")}</tr></thead><tbody>${
+    satirlar.map(r=>`<tr>${r.map((c,i)=>`<td class="${i?"sayi":""}">${c}</td>`).join("")}</tr>`).join("")
+  }</tbody></table></div>`;
+}
+function blok(no,baslik,renk,ic){
+  return `<section class="blok"><div class="blok-bas ${renk}"><span class="no">${no}</span> ${esc(baslik)}</div><div class="blok-ic">${ic}</div></section>`;
+}
+
+/* ============ ana çizici ============ */
+function ciz(d){
+  const v2=d.berzah_v2, kb=d.kabzbast_v1_m66_74, dn=d.deneme_modulleri,
+        kd_=d.kadim_katman, hd=d.human_design, b=v2.berzah;
+  const kurt=v2.kurtarici&&v2.kurtarici[0];
+  let H="";
+
+  /* 2 — hüküm */
+  H+=blok(2,"Hüküm","bas-mavi",`<div class="hukum">
+    <div class="hsatir"><span class="n">1</span><span class="rol">Şikâyet</span>
+      <span class="icerik">Ak Delik <span class="vurgu">${esc(v2.AD.konum)}</span>${v2.AD.ev?` · ${v2.AD.ev}. ev`:""} — danışanın getirdiği cümle buradan çıkar.</span></div>
+    <div class="hsatir"><span class="n">2</span><span class="rol">Sebep</span>
+      <span class="icerik">Kara Delik <span class="vurgu">${esc(v2.KD.konum)}</span>${v2.KD.ev?` · ${v2.KD.ev}. ev`:""} — söylemediği şey burada.</span></div>
+    ${b?`<div class="hsatir"><span class="n">3</span><span class="rol">Karar</span>
+      <span class="icerik">Berzah <span class="vurgu">${esc(b.konum)}</span>${b.ev?` · ${b.ev}. ev`:""} — ${esc(b.tur)}, asimetri ${esc(b.asimetri)}×</span></div>`:""}
+    <div class="hsatir"><span class="n">4</span><span class="rol">Talimat</span>
+      <span class="icerik">${kurt
+        ?`<span class="vurgu">${esc(kurt.gezegen)}</span> Kara Delik'e ${esc(kurt.aci)}°, altın açıdan ${esc(kurt.sapma)}° sapma — ${esc(kurt.durum)}.`
+        :`Altın açı adayı hesaplanamadı.`}</span></div>
+  </div>`);
+
+  /* 3 — halka */
+  H+=blok(3,"Alan halkası · Φ(λ)","bas-kirmizi",halka(v2));
+
+  /* 4 — çatal */
+  if(b){
+    H+=blok(4,`Çatal · ${b.iki_deniz.a} ↔ ${b.iki_deniz.b}`,"bas-sari",`
+      <p class="soru">“${esc(b.catalin_cumlesi)}”</p>
+      ${kv("Çatalın adı",b.catalin_adi)}
+      ${kv("Kapsam",b.kapsam)}
+      ${kv("Saf iki-deniz eşiği",b.saf_esik)}
+      ${kv("Alan sapması",b.alan_sapmasi+"°")}
+      ${kv("En yakın gezegen",b.en_yakin_gezegen+"°")}
+      ${kv("Denge",b.denge_tipi||"—")}
+      ${b.sahne?kv("Sahne",b.sahne):""}
+      ${b.tetikleyici?kv("Tetikleyici",b.tetikleyici):""}
+      <div class="cift">
+        <div class="yanlis"><div class="ust">Yanlış refleks</div>${esc(b.yanlis_refleks)}</div>
+        <div class="dogru"><div class="ust">Berzah hamlesi</div>${esc(b.berzah_hamlesi)}</div>
+      </div>
+      ${b.guven?`<div class="duzeltici">${esc(b.guven)}</div>`:""}
+      ${(b.duzelticiler||[]).map(x=>`<div class="duzeltici">${esc(x)}</div>`).join("")}`);
+  }
+
+  /* 5 — kütleler */
+  const enb=Math.max(...v2.kutleler.map(m=>Math.abs(m.m)));
+  H+=blok(5,"Kütleler","bas-turkuaz",
+    v2.kutleler.map(m=>`<div class="kutle"><span>${GLIF[m.gezegen]||""} ${esc(m.gezegen)}</span>
+      <span class="cubuk-yol"><span class="cubuk ${m.m<0?"eksi":""}" style="width:${(Math.abs(m.m)/enb*100).toFixed(0)}%"></span></span>
+      <span class="deger">${m.m>0?"+":""}${m.m.toFixed(2)}</span></div>`).join("")+
+    `<div class="usul">Asalet × hız × açısallık (gerçek mundan konum) × görünürlük × deklinasyon. Retrograd işareti çevirir: itici kütle.</div>`);
+
+  /* 6 — alanın kenarları */
+  let ek="";
+  if(v2.mercekleme.length)ek+=kart("Mercekleme",
+    v2.mercekleme.slice(0,4).map(l=>kv(l.gezegen+(l.cift_goruntu?" ★":""),l.gercek+" → "+l.gorunen)).join(""),
+    v2.mercekleme.some(l=>l.cift_goruntu)?"★ Einstein halkası: bu tema hayatta iki ayrı yerde belirir ve kişi ikisini aynı şey olarak görmez.":null);
+  if(v2.yapisal_ikizler.length)ek+=kart("Yapısal ikizler",
+    v2.yapisal_ikizler.slice(0,4).map(t=>kv(t.a+" ↔ "+t.b,"kapı "+t.kapi_a+"/"+t.kapi_b+" · H"+t.hamming)).join(""),
+    "Açı yokken bile bir çizgi farkıyla bağlı çiftler.");
+  const anlamli=v2.oz_modul_spektrumu.filter(s=>s.fdr);
+  ek+=kart("Öz-modül spektrumu",
+    (anlamli.length?anlamli:v2.oz_modul_spektrumu.slice(0,3))
+      .map(s=>kv("M = "+s.M+"°","R "+s.R+" · p "+s.p+(s.fdr?" ✓":""))).join(""),
+    anlamli.length?"FDR'den geçen modüller. Uranyen 90° bu listede yoksa kişinin dial'ı 90 değildir."
+                  :"Hiçbir zirve FDR eşiğini geçmedi — bu haritada baskın öz-modül yok.");
+  if(v2.asal_acilar.length)ek+=kart("Asal açılar",
+    v2.asal_acilar.slice(0,4).map(a=>kv(a.a+" — "+a.b,a.kat+"×(360/"+a.asal+") = "+a.aci+"°")).join(""),
+    "İndirgenemez açılar: hiçbir alt harmoniğe bölünmez.");
+  ek+=kart("Kurtarıcı adayları",
+    (v2.kurtarici||[]).map(k=>kv(k.gezegen,k.aci+"° · sapma "+k.sapma+"°")).join(""),
+    "Altın açı 137.508°: tekrar etmeyen tek bölüm — döngüden çıkış kanalı.");
+  H+=blok(6,"Alanın kenarları","bas-mavi",`<div class="kartlar">${ek}</div>`);
+
+  /* 7 — Kabz/Bast */
+  const eks=kb.m66_67_kabz_bast.eksen, net=eks.net_egrilik;
+  const konum=Math.max(1,Math.min(99,50+net*2.2));
+  H+=blok(7,"Kabz / Bast · modül 66–74","bas-kirmizi",`
+    <div class="terazi"><span class="ibre" style="left:calc(${konum.toFixed(1)}% - 2.5px)"></span></div>
+    <div class="terazi-etiket"><span>Kabz</span><span>Eşik</span><span>Bast</span></div>
+    <p style="margin-top:12px"><b>${esc(eks.kutup)}</b> — Σκ·m = ${esc(net)}</p>
+    <div class="kartlar" style="margin-top:16px">
+      ${kb.m68_einstein_rosen.length?kart("Birincil köprü (m68)",
+        kb.m68_einstein_rosen.slice(0,3).map(x=>kv(x.kabz+" → "+x.bast,"güç "+x.guc)).join(""),
+        kb.m68_einstein_rosen[0].cumle):""}
+      ${kart("Kuramoto & LQC (m70·m72)",
+        kv("Faz uyumu C",kb.m70_kuramoto.C)+kv("ρ/ρc",kb.m72_lqc.rho_orani)+
+        kv("Durum",kb.m72_lqc.durum)+kv("Anlık sıçrama",kb.m73_anlik_sicrama))}
+      ${kart("528 Hz imza (m71)",
+        kv("Kök ton",kb.m71_528hz.kok_ton)+kv("Frekans",kb.m71_528hz.kok_hz+" Hz")+
+        kv("Pürüzlülük",kb.m71_528hz.puruzluluk))}
+      ${kb.m69_ufuk_bogaz.length?kart("Ufuk / boğaz (m69)",
+        kb.m69_ufuk_bogaz.slice(0,4).map(x=>kv(x.cisim,x.isaret.join(", "))).join("")):""}
+      ${kb.solar_return?kart("Solar Return "+kb.solar_return.yil,
+        kv("Δ eğrilik",kb.solar_return.delta_egrilik)+kv("Yön",kb.solar_return.yon)+
+        kv("Köprü yılı",kb.solar_return.kopru_yili?"EVET":"hayır")):""}
+    </div>
+    ${kb.m74_gecit.pencereler.length?`<div class="kart" style="margin-top:16px">
+      <h3>Tayy-i Mekân pencereleri (m74)</h3><div class="kart-ic">
+      ${tablo(["Tarih","Geçit","C","Sıçrama","ρ/ρc"],
+        kb.m74_gecit.pencereler.slice(0,6).map(w=>[esc(w.tarih),w.gecit_skoru,w.C,w.sicrama,w.rho_orani]))}
+      <div class="usul">Geçit skoru = 0.45·sıçrama + 0.30·C + 0.25·(ρ/ρc)</div></div></div>`:""}`);
+
+  /* 8 — deneme modülleri */
+  const D=[];
+  D.push(kart("Kader Rezonans Noktası",kv("KRN",dn.krn.KRN.konum)+kv("Ev",say(dn.krn.KRN.ev))+
+    kv("Anti-KRN",dn.krn.Anti_KRN.konum)+kv("Skor",dn.krn.skor+" · "+dn.krn.seviye),null,dn.krn.yontem));
+  D.push(kart("Vahdet Noktası",kv("Nokta",dn.vahdet.vahdet_noktasi?dn.vahdet.vahdet_noktasi.konum:"—")+
+    kv("R indeksi",dn.vahdet.R_indeksi)+kv("Baskın harmonik","H"+dn.vahdet.baskin_harmonik.H),dn.vahdet.rejim));
+  D.push(kart("Mizan Alanı",
+    (dn.mizan.sekineler.slice(0,3).map(s=>kv("Sekîne",s.konum)).join(""))+
+    (dn.mizan.berzahlar.slice(0,2).map(s=>kv("Berzah",s.konum)).join("")),
+    "Tepeler makam, çukurlar eşiktir."));
+  D.push(kart("Asabiyye Matrisi",
+    kv("Bağlılık dilimi","%"+dn.asabiyye.yuzdelik)+kv("λ₂ (Fiedler)",dn.asabiyye.ic_baglilik_lambda2)+
+    kv("Bağ sayısı",dn.asabiyye.kenar_sayisi+" / 45")+kv("Blok",dn.asabiyye.ada_sayisi)+
+    kv("Reis",dn.asabiyye.reis)+kv("Menteşe",dn.asabiyye.mentese)+
+    (dn.asabiyye.yalnizlar&&dn.asabiyye.yalnizlar.length?kv("Yalnız",dn.asabiyye.yalnizlar.join(", ")):"")+
+    (dn.asabiyye.en_guclu_baglar||[]).slice(0,3).map(e=>kv(e.a+" – "+e.b,e.aci+" "+e.orb+"°")).join(""),
+    dn.asabiyye.yorum+" · Fay hattı: "+(dn.asabiyye.fay_hatti.kamp_A||[]).join(", ")+" ↔ "+(dn.asabiyye.fay_hatti.kamp_B||[]).join(", ")));
+  D.push(kart("Arş Ekseni",kv("Eğim",dn.ars_ekseni.egim_derece+"°")+
+    kv("Çıkıntı",dn.ars_ekseni.cikinti.cisim),dn.ars_ekseni.yon));
+  D.push(kart("Felek Saati",dn.felek_saati.en_yavas_saatler.slice(0,4)
+    .map(c=>kv(c.cift,c.periyot_yil+" yıl"+(c.kavusum_efemeris?" · "+c.kavusum_efemeris:""))).join(""),
+    dn.felek_saati.rezonant_kilitler.length?"Rezonant kilit: "+dn.felek_saati.rezonant_kilitler[0].oran:null));
+  D.push(kart("Ayna Ekseni",kv("Eksen",dn.ayna_ekseni.eksen.konum)+
+    kv("Simetri",dn.ayna_ekseni.simetri_skoru)+kv("Gizli ikiz",dn.ayna_ekseni.gizli_ikizler.length),
+    dn.ayna_ekseni.gizli_ikizler.length?dn.ayna_ekseni.gizli_ikizler.map(t=>t.a+"↔"+t.b).join(", "):null));
+  D.push(kart("Devr-i Daim",(dn.devri_daim.tecdid_pencereleri||[]).slice(0,4)
+    .map(t=>kv(t.tarih,"%"+t.benzerlik)).join(""),"Desenin gökte yeniden kurulduğu yıllar."));
+  D.push(kart("Nokta-i Süveyda",kv("Süveyda",dn.suveyda.suveyda.konum)+
+    kv("Kalp–küll farkı",dn.suveyda.kalp_kull_farki+"°")+kv("Çeken aykırı",dn.suveyda.ceken_aykiri),
+    dn.suveyda.yorum));
+  D.push(kart("Mizâc Pusulası",kv("Baskın hılt",dn.mizac_pusulasi.baskin_hilt)+
+    Object.entries(dn.mizac_pusulasi.bunye_m0).map(([k,v])=>kv(k,v)).join(""),
+    dn.mizac_pusulasi.bakim_aylari.length?"Bakım ayları: "+dn.mizac_pusulasi.bakim_aylari.slice(0,4).join(", "):null));
+  D.push(kart("Vuslat Kapıları",(dn.vuslat_kapilari.vuslat_kapilari||[]).slice(0,4)
+    .map(g=>kv(g.tarih,g.faz+" · "+g.puan)).join("")||"<p>Ufukta kapı yok.</p>"));
+  D.push(kart("İkbal Merdiveni",kv("Zirve",dn.ikbal_merdiveni.zirve.ay+" · "+dn.ikbal_merdiveni.zirve.irtifa)+
+    kv("Konsolidasyon",dn.ikbal_merdiveni.konsolidasyon.ay)+
+    (dn.ikbal_merdiveni.muhur_tarihleri||[]).slice(0,3).map(m=>kv(m.tarih,m.muhur)).join("")));
+  D.push(kart("Sahib-Kırân",(dn.sahib_kiran.pencereler||[]).slice(0,4)
+    .map(w=>kv(w.ay,w.tip.replace("Kırân-ı ",""))).join("")||"<p>Kesişen pencere yok.</p>",
+    "Kavuşan gezegenler değil, kavuşan takvimler."));
+  D.push(kart("Nokta-i İcâbet",kv("İcâbet",dn.nokta_i_icabet.icabet.konum)+
+    kv("Ev",say(dn.nokta_i_icabet.icabet.ev))+kv("İbtilâ",dn.nokta_i_icabet.ibtila.konum),
+    dn.nokta_i_icabet.icabet.anlam));
+  D.push(kart("Nokta-i Noksan",kv("Noksan",dn.nokta_i_noksan.noksan.konum)+
+    kv("Unsur",dn.nokta_i_noksan.noksan.unsur)+kv("Derinlik",dn.nokta_i_noksan.noksan.derinlik+" · "+dn.nokta_i_noksan.noksan.derinlik_ad),
+    dn.nokta_i_noksan.anlam));
+  D.push(kart("Sevk-i Felek v2",kv("Merkez",dn.sevk_i_felek_v2.merkez.konum)+
+    kv("dR/dt",dn.sevk_i_felek_v2.kabz_bast_ekseni.dR_dt)+
+    kv("Dümenci",dn.sevk_i_felek_v2.dumenci)+kv("Lenger",dn.sevk_i_felek_v2.lenger),
+    dn.sevk_i_felek_v2.faz_portresi));
+  H+=blok(8,"Deneme modülleri · 16 teknik","bas-turkuaz",`<div class="kartlar">${D.join("")}</div>`);
+
+  /* 9 — kadim */
+  const lab=kd_.kadim_lab, hv=kd_.huviyet_muhru, it=kd_.isim_tecellisi;
+  let K=kart("Hüviyet Mührü",kv("Bütünlük",hv.butunluk_endeksi)+kv("Gerilim",hv.gerilim_endeksi)+
+    kv("Kimlik",hv.muhur_kimligi.split(" ")[0]),hv.muhur_kimligi);
+  K+=kart("Hyleg & hudûd",kv("Hyleg adayı",lab.hyleg.aday)+kv("Konum",lab.hyleg.konum)+
+    kv("Ev",lab.hyleg.ev),lab.etik_ilke);
+  K+=kart("Kırân-ı Ekber",kv("Sıradaki kavuşum",lab.kiran_i_ekber.siradaki_kavusum||"—")+
+    kv("Konum",lab.kiran_i_ekber.siradaki_kavusum_konum||"—")+
+    kv("Unsur devri",lab.kiran_i_ekber.unsur_devri||"—")+
+    kv("Şahsî ev",say(lab.kiran_i_ekber.sahsi_ev)),lab.kiran_i_ekber.not);
+  if(lab.tasyir&&lab.tasyir.length)K+=kart("Tasyîr",lab.tasyir.slice(0,5)
+    .map(t=>kv(t.yonlendirilen+" → "+t.vaad_edici,t.yil+" · "+t.yas+" yaş")).join(""),
+    "Sembolik 1°/yıl yönlendirme.");
+  if(lab.ihtiyarat_30gun&&lab.ihtiyarat_30gun.length)K+=kart("İhtiyârât · 30 gün",
+    lab.ihtiyarat_30gun.slice(0,5).map(i=>kv(i.tarih,i.kalite.split(" ")[0])).join(""));
+  if(it)K+=kart("İsim Tecellîsi",kv("Ebced",it.ebced.ebced)+kv("İsim derecesi",it.isim_derecesi.konum)+
+    kv("Ev",say(it.isim_derecesi.ev))+kv("Vahdet hizası",it.vahdet_hizasi_derece+"°"),it.mizan_konumu);
+  H+=blok(9,"Kadim katman","bas-sari",`<div class="kartlar">${K}</div>`);
+
+  /* 10 — human design */
+  H+=blok(10,"Human Design","bas-mavi",`<div class="kartlar">
+      ${kart(hd.tip.tr,kv("Strateji",hd.strateji)+kv("Profil",hd.profil)+kv("Tanım",hd.tanim)+
+        kv("Kanal sayısı",hd.kanallar.length),hd.otorite.tr)}
+      ${kart("Merkezler",kv("Tanımlı",hd.tanimli_merkezler.join(", ")||"—")+
+        kv("Açık",hd.acik_merkezler.join(", ")||"—"),
+        hd.kanallar.length?"Kanallar: "+hd.kanallar.join(" · "):null)}
+      ${kart("Not-self tuzakları",hd.not_self_tuzaklari.map(t=>kv(t.tuzak,"")).join(""),
+        hd.not_self_tuzaklari.map(t=>t.aciklama).join(" "))}
+    </div>`);
+
+  /* 11 — ham veri */
+  H+=blok(11,"Ham veri","bas-kirmizi",
+    kv("An",d.girdi.an)+kv("UTC ofseti",(d.girdi.tz>=0?"+":"")+d.girdi.tz)+
+    kv("Saat dilimi kaynağı",d.girdi.tz_kaynak)+kv("Ev sistemi",d.girdi.ev_sistemi)+
+    `<button class="indir" id="indirBtn">JSON indir</button>`);
+
+  $("sonuc").innerHTML=H;
+  document.getElementById("indirBtn").onclick=()=>{
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:"application/json"}));
+    a.download="berzah-"+(d.girdi.ad||"harita").replace(/\s+/g,"-").toLowerCase()+".json";
+    a.click();URL.revokeObjectURL(a.href);
+  };
+}
+</script>
+</body>
+</html>

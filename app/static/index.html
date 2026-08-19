@@ -1,0 +1,2321 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F0EEE8">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>İsa ile astrolojiye farklı bakış</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kagit:#F0EEE8;
+  --yuzey:#FFFFFF;
+  --murekkep:#14110F;
+  --soluk:#6B665C;
+  --kirmizi:#E0301E;
+  --mavi:#1B4FA0;
+  --sari:#F2B705;
+  --turkuaz:#1E9E8A;
+  --hat:1px solid rgba(20,17,15,.16);
+  --hat-koyu:1px solid rgba(20,17,15,.42);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--kagit);color:var(--murekkep);
+  font-family:"Space Grotesk",system-ui,sans-serif;font-size:16px;line-height:1.6}
+.kap{max-width:900px;margin:0 auto;padding:0 22px 110px}
+
+/* ---------- giriş perdesi ---------- */
+.giris{position:fixed;inset:0;z-index:800;background:var(--kagit);
+  display:flex;align-items:center;justify-content:center;padding:26px;overflow-y:auto}
+.giris-ic{max-width:660px;width:100%;text-align:center}
+.giris-baslik{font-family:"Archivo Black",sans-serif;
+  font-size:clamp(28px,6.4vw,48px);line-height:1.04;margin:22px 0 0;
+  letter-spacing:-.035em}
+.giris-alt{font-family:"JetBrains Mono",monospace;font-size:11px;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--soluk);margin:20px 0 30px}
+.giris-secim{display:grid;grid-template-columns:1fr 1fr;gap:2px;
+  background:rgba(20,17,15,.16);border:var(--hat-koyu);text-align:left}
+.rol-kart{background:var(--yuzey);border:none;cursor:pointer;padding:26px 22px;
+  display:flex;flex-direction:column;gap:11px;transition:.15s;font:inherit;
+  text-align:left}
+.rol-kart:hover{background:var(--sari)}
+.rol-kart.misafir:hover{background:var(--turkuaz);color:#fff}
+.rol-kart.misafir:hover .rol-ac{color:rgba(255,255,255,.9)}
+.rol-ad{font-family:"Archivo Black",sans-serif;font-size:21px;letter-spacing:-.02em}
+.rol-ac{font-size:14.5px;line-height:1.55;color:var(--soluk)}
+@media(max-width:600px){.giris-secim{grid-template-columns:1fr}
+  .rol-kart{padding:20px 17px}}
+.rol-rozet{font-family:"JetBrains Mono",monospace;font-size:9.5px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--soluk);
+  border:1px solid rgba(20,17,15,.24);padding:5px 10px;cursor:pointer;
+  background:transparent}
+.rol-rozet:hover{border-color:var(--murekkep);color:var(--murekkep)}
+
+/* ---------- başlık ---------- */
+.serlevha{padding:26px 0 8px}
+.ust-serit{display:flex;justify-content:space-between;align-items:center;gap:18px;
+  padding-bottom:20px;border-bottom:var(--hat-koyu);flex-wrap:wrap}
+.marka{display:flex;align-items:center;gap:13px}
+.amblem{width:40px;height:40px;flex-shrink:0}
+.marka-yazi{display:flex;flex-direction:column;line-height:1}
+.marka-yazi .ad{font-family:"Archivo Black",sans-serif;font-size:clamp(15px,2.4vw,21px);
+  letter-spacing:-.01em;line-height:1.1}
+.marka-yazi .tanim{font-family:"JetBrains Mono",monospace;font-size:9.5px;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--soluk);margin-top:5px}
+.serit-meta{display:flex;align-items:center;gap:12px;
+  font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--soluk)}
+.serit-meta .ayrac{width:4px;height:4px;background:var(--soluk);border-radius:50%}
+.kahraman{padding:56px 0 8px;max-width:760px}
+h1{font-family:"Archivo Black",sans-serif;font-size:clamp(34px,6.6vw,60px);
+  line-height:1.02;margin:0;letter-spacing:-.035em}
+h1 em{font-style:normal;position:relative;white-space:nowrap}
+h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.07em;height:.16em;
+  background:var(--sari);z-index:-1}
+.kahraman-alt{margin:24px 0 0;font-size:17.5px;line-height:1.6;color:var(--soluk);
+  max-width:600px}
+.kahraman-alt strong{color:var(--murekkep);font-weight:700}
+
+/* ---------- bölüm ---------- */
+.blok{margin-top:66px}
+.blok-bas{display:flex;align-items:center;gap:11px;padding-bottom:11px;
+  border-bottom:var(--hat-koyu);margin-bottom:26px}
+.blok-bas .im{width:11px;height:11px;flex-shrink:0}
+.im-daire{border-radius:50%}
+.im-ceyrek{border-radius:11px 0 0 0}
+.blok-bas .no{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--soluk)}
+.blok-bas h2{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:13px;
+  letter-spacing:.2em;text-transform:uppercase;margin:0}
+
+/* ---------- form ---------- */
+.izgara{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:18px}
+.etiket{display:block;font-family:"JetBrains Mono",monospace;font-size:10px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--soluk);margin-bottom:6px}
+input,select{width:100%;padding:9px 0;border:none;border-bottom:var(--hat-koyu);
+  background:transparent;color:var(--murekkep);font-size:16px;border-radius:0;
+  font-family:"Space Grotesk",sans-serif}
+input[type=date],input[type=time],input[type=number]{font-family:"JetBrains Mono",monospace;font-size:15px}
+select{padding-right:2px}
+input:focus,select:focus{outline:none;border-bottom:2px solid var(--kirmizi)}
+.ipucu{font-size:14.5px;margin:20px 0 0;line-height:1.55;color:var(--soluk)}
+details.ek{margin-top:24px;padding-top:20px;border-top:var(--hat)}
+details.ek summary{cursor:pointer;font-family:"JetBrains Mono",monospace;font-size:10.5px;
+  letter-spacing:.18em;text-transform:uppercase;list-style:none;color:var(--soluk)}
+details.ek summary::-webkit-details-marker{display:none}
+details.ek summary::before{content:"+ "}
+details.ek[open] summary::before{content:"− "}
+details.ek .izgara{margin-top:20px}
+
+button.hesapla{margin-top:34px;padding:15px 44px;cursor:pointer;border:none;
+  background:var(--kirmizi);color:#fff;font-family:"Space Grotesk",sans-serif;
+  font-weight:700;font-size:13px;letter-spacing:.2em;text-transform:uppercase;
+  transition:background .15s}
+button.hesapla:hover{background:var(--murekkep)}
+button.hesapla:disabled{background:transparent;color:var(--soluk);
+  box-shadow:inset 0 0 0 1px rgba(20,17,15,.3);cursor:wait}
+button.hesapla:focus-visible{outline:2px solid var(--mavi);outline-offset:3px}
+
+.onizleme{margin-top:22px;padding:14px 0 14px 16px;border-left:3px solid var(--turkuaz);
+  font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:1.7;color:var(--soluk)}
+.onizleme b{color:var(--murekkep);font-weight:500}
+.onizleme.uyari{border-left-color:var(--kirmizi)}
+.onizleme .u{display:block;margin-top:9px;font-family:"Space Grotesk",sans-serif;
+  font-size:13.5px;line-height:1.5;color:var(--kirmizi)}
+.durum{margin-top:20px;padding:0 0 0 16px;border-left:3px solid var(--sari);
+  font-size:15px;color:var(--soluk)}
+.durum.hata{border-left-color:var(--kirmizi);color:var(--kirmizi)}
+
+/* ---------- sonuç ---------- */
+#sonuc{display:none}
+
+/* hüküm */
+.hsatir{display:grid;grid-template-columns:26px 92px 1fr;gap:14px;align-items:baseline;
+  padding:16px 0;border-bottom:var(--hat)}
+.hsatir:last-child{border-bottom:none}
+.hsatir .n{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--soluk)}
+.hsatir .rol{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;display:flex;align-items:center;gap:7px}
+.hsatir .rol i{width:8px;height:8px;flex-shrink:0}
+.hsatir .icerik{font-size:16.5px;line-height:1.5;overflow-wrap:anywhere;min-width:0}
+.vurgu{font-family:"JetBrains Mono",monospace;font-size:15px;
+  border-bottom:2px solid var(--sari)}
+
+/* halka — tek cesur an */
+.halka-kap{background:var(--yuzey);padding:20px;border:var(--hat)}
+svg.halka{width:100%;height:auto;display:block}
+.halka-harita{display:flex;flex-wrap:wrap;gap:7px;align-items:center;
+  padding-bottom:14px;margin-bottom:14px;border-bottom:var(--hat)}
+.halka-harita .et{font-family:"JetBrains Mono",monospace;font-size:9.5px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--soluk);margin-right:4px}
+.ccark{border:1px solid rgba(20,17,15,.28);background:transparent;cursor:pointer;
+  padding:6px 13px;font-family:"Space Grotesk",sans-serif;font-size:12.5px;
+  color:var(--soluk);transition:.13s}
+.ccark:hover{border-color:var(--murekkep);color:var(--murekkep)}
+.ccark.acik{background:var(--mavi);border-color:var(--mavi);color:#fff;font-weight:700}
+@media(hover:none){.ccark{min-height:44px;padding:11px 15px}}
+.harita{border:1px solid rgba(20,17,15,.28);background:transparent;cursor:pointer;
+  padding:6px 13px;font-family:"Space Grotesk",sans-serif;font-size:12.5px;
+  color:var(--soluk);transition:.13s}
+.harita:hover{border-color:var(--murekkep);color:var(--murekkep)}
+.harita.acik{background:var(--turkuaz);border-color:var(--turkuaz);color:#fff;font-weight:700}
+.halka-arac{display:flex;flex-wrap:wrap;gap:7px;padding-bottom:16px;margin-bottom:8px;
+  border-bottom:var(--hat)}
+.katman{border:1px solid rgba(20,17,15,.28);background:transparent;cursor:pointer;
+  padding:6px 13px;font-family:"JetBrains Mono",monospace;font-size:10px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--soluk);transition:.13s}
+.katman:hover{border-color:var(--murekkep);color:var(--murekkep)}
+.katman.acik{background:var(--murekkep);border-color:var(--murekkep);color:var(--kagit)}
+.gez.secili circle:nth-of-type(2){stroke-width:2.6}
+.dagilim{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:22px;margin-top:16px}
+.dagilim h4{font-family:"JetBrains Mono",monospace;font-size:9.5px;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--soluk);margin:0 0 10px}
+.dag-grup{display:flex;flex-direction:column;gap:7px}
+.dag-grup+.dag-grup{margin-top:14px}
+.dag-satir{display:grid;grid-template-columns:78px 1fr 56px;gap:8px;
+  align-items:center;font-size:13.5px}
+.dag-yol{height:6px;background:rgba(20,17,15,.1)}
+.dag-dolu{display:block;height:100%}
+.dag-say{font-family:"JetBrains Mono",monospace;font-size:11px;text-align:right;
+  color:var(--soluk)}
+.izgara-aci th{font-size:13px;padding:6px 8px 6px 0;white-space:nowrap}
+.izgara-aci td{padding:4px 6px;text-align:center;border-bottom:var(--hat);
+  border-right:var(--hat)}
+.izgara-aci td.bos{background:rgba(20,17,15,.035)}
+.izgara-aci .ac{display:inline-flex;flex-direction:column;line-height:1.1;
+  font-size:13px}
+.izgara-aci .ac i{font-style:normal;font-family:"JetBrains Mono",monospace;
+  font-size:8.5px;color:var(--soluk)}
+.izgara-aci .ac.sert{color:var(--kirmizi)}
+.izgara-aci .ac.akis{color:var(--turkuaz)}
+.izgara-aci .ac.kav{color:var(--murekkep)}
+.tam-perde{position:fixed;inset:0;z-index:850;background:rgba(240,238,232,.98);
+  display:flex;align-items:center;justify-content:center;padding:18px}
+.tam-perde .kapat{position:absolute;top:16px;right:16px;z-index:2}
+.tam-ic{width:min(96vw,96vh);max-width:1000px}
+.tam-ic svg{width:100%;height:auto}
+.halka-bilgi{margin-top:12px;padding:11px 14px;background:rgba(20,17,15,.035);
+  font-size:14.5px;line-height:1.55;min-height:56px}
+.halka-bilgi .ince{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--soluk)}
+.efsane{display:flex;flex-wrap:wrap;gap:15px;padding-top:16px;margin-top:16px;
+  border-top:var(--hat)}
+.efsane span{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.06em;
+  display:flex;align-items:center;gap:7px;color:var(--soluk)}
+.nis{width:11px;height:11px;flex-shrink:0}
+
+/* kartlar */
+.kartlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:2px;
+  background:rgba(20,17,15,.16);border:var(--hat)}
+.kart{background:var(--yuzey);padding:18px}
+.kart h3{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:11.5px;
+  letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px;color:var(--murekkep)}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:6px 0;
+  border-bottom:var(--hat);font-size:15px;align-items:baseline}
+.kv:last-child{border-bottom:none}
+.kv > span{color:var(--soluk)}
+.kv b{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:500;
+  text-align:right;min-width:0;overflow-wrap:anywhere}
+.kart p{margin:13px 0 0;font-size:14.5px;line-height:1.55;color:var(--soluk);
+  overflow-wrap:anywhere}
+.usul{font-family:"JetBrains Mono",monospace;font-size:10.5px;line-height:1.55;
+  color:var(--soluk);margin-top:13px;padding-top:11px;border-top:var(--hat);
+  overflow-wrap:anywhere}
+
+/* çatal */
+.soru{font-family:"Archivo Black",sans-serif;font-size:clamp(24px,5.4vw,40px);
+  line-height:1.06;margin:0 0 30px;letter-spacing:-.035em}
+.cift{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:26px 0;
+  background:rgba(20,17,15,.16);border:var(--hat)}
+.cift > div{padding:18px;background:var(--yuzey)}
+.cift .ust{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.16em;
+  text-transform:uppercase;margin-bottom:9px;display:flex;align-items:center;gap:7px}
+.cift .ust i{width:8px;height:8px;border-radius:50%}
+.yanlis .ust{color:var(--kirmizi)} .yanlis .ust i{background:var(--kirmizi)}
+.dogru .ust{color:var(--turkuaz)} .dogru .ust i{background:var(--turkuaz)}
+.duzeltici{padding:11px 0 11px 16px;margin-top:11px;font-size:15px;
+  border-left:3px solid var(--sari);overflow-wrap:anywhere}
+
+/* kütle */
+.kutle{display:grid;grid-template-columns:118px 1fr 58px;gap:14px;align-items:center;
+  padding:7px 0;font-size:15px;border-bottom:var(--hat)}
+.kutle:last-of-type{border-bottom:none}
+.cubuk-yol{height:3px;background:rgba(20,17,15,.12);position:relative}
+.cubuk{height:100%;background:var(--mavi)}
+.cubuk.eksi{background:var(--kirmizi)}
+.kutle .deger{font-family:"JetBrains Mono",monospace;font-size:12.5px;text-align:right}
+
+.cizelge{width:100%;border-collapse:collapse;font-size:14px}
+.cizelge th{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.14em;
+  text-transform:uppercase;text-align:left;padding:9px 10px 9px 0;color:var(--soluk);
+  border-bottom:var(--hat-koyu);font-weight:400}
+.cizelge td{padding:8px 10px 8px 0;border-bottom:var(--hat)}
+.cizelge td.sayi{font-family:"JetBrains Mono",monospace;font-size:12.5px}
+.sarma{overflow-x:auto}
+
+.terazi{height:3px;background:rgba(20,17,15,.12);margin:22px 0 9px;position:relative}
+.terazi .dolgu{position:absolute;top:0;bottom:0;background:var(--murekkep)}
+.ibre{position:absolute;top:-7px;width:3px;height:17px;background:var(--kirmizi)}
+.terazi-etiket{display:flex;justify-content:space-between;
+  font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--soluk)}
+
+.indir{margin-top:22px;padding:12px 30px;background:transparent;cursor:pointer;
+  border:1px solid var(--murekkep);color:var(--murekkep);
+  font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:11px;
+  letter-spacing:.18em;text-transform:uppercase;transition:.15s}
+.indir:hover{background:var(--murekkep);color:var(--kagit)}
+
+/* analiz modu */
+.mod-secim{display:flex;gap:26px;align-items:flex-end;flex-wrap:wrap;
+  padding:22px 0 26px;border-bottom:var(--hat-koyu);margin-bottom:8px}
+.mod-secim label{flex:0 1 230px}
+.mod-aciklama{flex:1 1 260px;font-size:14px;color:var(--soluk);line-height:1.5;
+  padding-bottom:2px}
+.kisi-bas{display:flex;align-items:center;gap:9px;margin:34px 0 16px}
+.kisi-bas i{width:9px;height:9px;border-radius:50%}
+.kisi-bas span{font-family:"JetBrains Mono",monospace;font-size:10.5px;
+  letter-spacing:.2em;text-transform:uppercase}
+
+/* chatbox */
+.sohbet{border:var(--hat);background:var(--yuzey)}
+.sohbet-ust{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:14px 20px;border-bottom:var(--hat);background:rgba(20,17,15,.025)}
+.sohbet-ust .et{font-family:"JetBrains Mono",monospace;font-size:9.5px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--soluk)}
+.sohbet-ust select,.sohbet-ust input{flex:1 1 200px;min-width:0;padding:6px 0;
+  font-family:"JetBrains Mono",monospace;font-size:12.5px}
+.sohbet-akis{padding:20px;max-height:600px;overflow-y:auto;display:flex;
+  flex-direction:column;gap:18px;scroll-behavior:smooth}
+.balon{max-width:88%;font-size:15.5px;line-height:1.6}
+.balon .kim{font-family:"JetBrains Mono",monospace;font-size:9.5px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--soluk);margin-bottom:5px;
+  display:flex;align-items:center;gap:6px}
+.balon .kim i{width:7px;height:7px;border-radius:50%}
+.balon.ben{align-self:flex-end;text-align:right}
+.balon.ben .kim{justify-content:flex-end}
+.balon.ben .govde{background:var(--murekkep);color:var(--kagit);
+  padding:11px 15px;display:inline-block;text-align:left}
+.balon.o .govde{border-left:3px solid var(--turkuaz);padding:2px 0 2px 15px;
+  overflow-wrap:anywhere}
+.balon.o .govde p{margin:0 0 11px}
+.balon.o .govde p:last-child{margin-bottom:0}
+.balon.o .govde ul{margin:0 0 11px;padding-left:19px}
+.balon.o .govde li{margin:3px 0}
+.balon.o .govde strong{font-weight:700}
+.balon.o .govde em{font-style:italic}
+.dusunuyor{display:flex;align-items:center;gap:10px;color:var(--soluk);
+  font-size:14.5px;font-style:italic}
+.dusunuyor .sure{font-family:"JetBrains Mono",monospace;font-size:11px;
+  font-style:normal;color:var(--murekkep)}
+.balon.hata .govde{border-left-color:var(--kirmizi);color:var(--kirmizi)}
+.sohbet-giris{display:flex;gap:0;border-top:var(--hat)}
+.sohbet-giris input{border:none;border-bottom:none;padding:16px 20px;flex:1}
+.sohbet-giris input:focus{outline:none;border-bottom:none;background:rgba(242,183,5,.08)}
+.sohbet-giris button{border:none;background:var(--murekkep);color:var(--kagit);
+  padding:0 28px;cursor:pointer;font-family:"Space Grotesk",sans-serif;font-weight:700;
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.sohbet-giris button:hover{background:var(--kirmizi)}
+.sohbet-giris button:disabled{background:rgba(20,17,15,.25);cursor:wait}
+.oneriler{display:flex;flex-wrap:wrap;gap:8px;padding:16px 20px 0}
+.oneri{border:1px solid rgba(20,17,15,.3);background:transparent;cursor:pointer;
+  padding:7px 13px;font-family:"Space Grotesk",sans-serif;font-size:12.5px;
+  color:var(--soluk);transition:.15s}
+.oneri:hover{border-color:var(--murekkep);color:var(--murekkep)}
+.yaziyor{display:inline-flex;gap:4px;align-items:center}
+.yaziyor i{width:5px;height:5px;border-radius:50%;background:var(--soluk);
+  animation:nabiz 1.1s infinite}
+.yaziyor i:nth-child(2){animation-delay:.18s}
+.yaziyor i:nth-child(3){animation-delay:.36s}
+@keyframes nabiz{0%,60%,100%{opacity:.25}30%{opacity:1}}
+
+/* bölüm başlığındaki AI düğmesi */
+.blok-bas{position:relative}
+.blok-bas h2{flex:1}
+.ai-dugme{border:1px solid rgba(20,17,15,.32);background:transparent;cursor:pointer;
+  padding:5px 12px 5px 9px;display:inline-flex;align-items:center;gap:7px;
+  font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--soluk);transition:.15s;flex-shrink:0}
+.ai-dugme:hover{border-color:var(--murekkep);color:var(--murekkep);background:var(--sari)}
+.ai-dugme i{width:7px;height:7px;border-radius:50%;background:var(--turkuaz);flex-shrink:0}
+.ai-dugme .kisa{display:none}
+@media(max-width:600px){.ai-dugme .uzun{display:none}.ai-dugme .kisa{display:inline}}
+
+/* modal */
+.perde{position:fixed;inset:0;background:rgba(20,17,15,.55);z-index:900;
+  display:flex;align-items:center;justify-content:center;padding:24px;
+  animation:bel .18s ease-out}
+@keyframes bel{from{opacity:0}to{opacity:1}}
+.modal{background:var(--yuzey);border:var(--hat-koyu);border-radius:26px;
+  width:min(720px,100%);max-height:min(82vh,860px);display:flex;flex-direction:column;
+  box-shadow:0 24px 60px rgba(20,17,15,.28);overflow:hidden}
+.modal-bas{display:flex;align-items:center;gap:12px;padding:20px 22px;
+  border-bottom:var(--hat);flex-shrink:0}
+.modal-bas i{width:11px;height:11px;border-radius:50%;background:var(--kirmizi);flex-shrink:0}
+.modal-bas .yaz{flex:1;min-width:0}
+.modal-bas .et{font-family:"JetBrains Mono",monospace;font-size:9.5px;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--soluk)}
+.modal-bas h3{font-family:"Archivo Black",sans-serif;font-size:19px;margin:3px 0 0;
+  letter-spacing:-.02em}
+.kapat{width:36px;height:36px;border-radius:50%;border:1px solid rgba(20,17,15,.3);
+  background:transparent;cursor:pointer;font-size:19px;line-height:1;color:var(--murekkep);
+  flex-shrink:0;transition:.15s}
+.kapat:hover{background:var(--kirmizi);border-color:var(--kirmizi);color:#fff}
+.modal-govde{padding:22px;overflow-y:auto;flex:1;font-size:16px;line-height:1.65}
+.modal-govde p{margin:0 0 13px}
+.modal-govde p:last-child{margin-bottom:0}
+.modal-govde ul{margin:0 0 13px;padding-left:20px}
+.modal-govde strong{font-weight:700}
+.modal-alt{border-top:var(--hat);padding:14px 22px;display:flex;gap:10px;
+  align-items:center;flex-shrink:0;flex-wrap:wrap}
+.modal-alt .bilgi{font-family:"JetBrains Mono",monospace;font-size:9.5px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--soluk);flex:1}
+.modal-alt button{border:1px solid var(--murekkep);background:transparent;cursor:pointer;
+  padding:8px 16px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:10.5px;
+  letter-spacing:.16em;text-transform:uppercase}
+.modal-alt button:hover{background:var(--murekkep);color:var(--kagit)}
+
+/* mobilde 11 bölüm arasında gezinme — yapışkan şerit */
+.gezinme{position:sticky;top:0;z-index:400;background:rgba(240,238,232,.96);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:var(--hat-koyu);margin:0 -22px 26px;padding:0 22px;display:none}
+.gezinme-ic{display:flex;gap:6px;overflow-x:auto;padding:9px 0;
+  scrollbar-width:none;-ms-overflow-style:none;scroll-snap-type:x proximity}
+.gezinme-ic::-webkit-scrollbar{display:none}
+.gezinme a{flex-shrink:0;scroll-snap-align:start;text-decoration:none;
+  display:inline-flex;align-items:center;min-height:42px;
+  border:1px solid rgba(20,17,15,.22);padding:8px 14px;color:var(--soluk);
+  font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.1em;
+  text-transform:uppercase;white-space:nowrap;transition:.13s}
+.gezinme a:active,.gezinme a.etkin{background:var(--murekkep);color:var(--kagit);
+  border-color:var(--murekkep)}
+#sonuc .blok{scroll-margin-top:60px}
+
+.yukari{position:fixed;right:16px;bottom:16px;z-index:390;width:48px;height:48px;
+  border-radius:50%;border:1px solid var(--murekkep);background:var(--yuzey);
+  color:var(--murekkep);cursor:pointer;font-size:19px;line-height:1;display:none;
+  box-shadow:0 6px 18px rgba(20,17,15,.16)}
+.yukari.gorunur{display:block}
+@media(max-width:900px){.gezinme{display:block;margin:0 -16px 22px;padding:0 16px}}
+
+.sira-serit{margin-top:20px}
+.sira-yol{height:4px;background:linear-gradient(90deg,var(--kirmizi),var(--sari),var(--mavi));
+  position:relative;margin-bottom:9px}
+.sira-im{position:absolute;top:-7px;width:3px;height:18px;transform:translateX(-50%)}
+.sira-im.dogum{background:var(--murekkep)}
+.sira-im.dogum::after{content:"doğum";position:absolute;top:20px;left:50%;
+  transform:translateX(-50%);font-family:"JetBrains Mono",monospace;font-size:9px;
+  letter-spacing:.1em;color:var(--soluk);white-space:nowrap}
+.sira-im.simdi{background:var(--turkuaz);width:4px;height:22px;top:-9px}
+.sira-im.simdi::after{content:"bugün";position:absolute;top:24px;left:50%;
+  transform:translateX(-50%);font-family:"JetBrains Mono",monospace;font-size:9px;
+  letter-spacing:.1em;color:var(--turkuaz);white-space:nowrap}
+.sira-serit .terazi-etiket{margin-top:26px}
+.sira-oneri{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));
+  gap:2px;background:rgba(20,17,15,.16);border:var(--hat);margin-top:24px}
+.oneri-kutu{background:var(--yuzey);padding:17px}
+.oneri-bas{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  padding-bottom:9px;margin-bottom:10px;border-bottom:var(--hat)}
+.oneri-bas span{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:12px;
+  letter-spacing:.14em;text-transform:uppercase}
+.oneri-bas i{font-family:"JetBrains Mono",monospace;font-size:10px;font-style:normal;
+  color:var(--soluk);text-align:right}
+.oneri-durum{margin:0 0 9px;font-size:14.5px;color:var(--soluk);line-height:1.5}
+.oneri-eylem{margin:0;font-size:15.5px;line-height:1.55;padding-left:13px;
+  border-left:3px solid var(--sari)}
+@media(max-width:600px){.sira-oneri{grid-template-columns:1fr}}
+
+.olay-satir{display:grid;grid-template-columns:150px 1fr 40px;gap:10px;
+  align-items:end;margin-top:12px}
+.olay-satir button{border:1px solid rgba(20,17,15,.3);background:transparent;
+  cursor:pointer;height:40px;font-size:16px;color:var(--soluk)}
+.olay-satir button:hover{border-color:var(--kirmizi);color:var(--kirmizi)}
+@media(max-width:600px){.olay-satir{grid-template-columns:1fr 40px}
+  .olay-satir label:first-child{grid-column:1}}
+
+/* rektifikasyon sonucu */
+.rekt{border-left:3px solid var(--turkuaz);padding:14px 0 14px 16px;margin-bottom:22px}
+.rekt.belirsiz{border-left-color:var(--soluk)}
+.rekt.zayif{border-left-color:var(--sari)}
+.rekt-bas{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--soluk);margin-bottom:8px}
+.rekt-saat{font-family:"Archivo Black",sans-serif;font-size:26px;letter-spacing:-.02em}
+.rekt-saat s{font-family:"JetBrains Mono",monospace;font-size:15px;color:var(--soluk);
+  font-weight:400;margin-right:10px}
+.rekt-egri{display:flex;align-items:flex-end;gap:1px;height:44px;margin:14px 0 6px}
+.rekt-egri i{flex:1;background:rgba(20,17,15,.18);min-width:1px}
+.rekt-egri i.en{background:var(--turkuaz)}
+
+.mk-govde{font-size:16.5px;line-height:1.65}
+.mk-govde p{margin:0 0 12px}
+.mk-govde p:last-child{margin-bottom:0}
+.derin{margin-top:16px;border:1px solid rgba(20,17,15,.28);background:transparent;
+  cursor:pointer;padding:9px 16px;font-family:"Space Grotesk",sans-serif;
+  font-weight:700;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--soluk);transition:.15s}
+.derin:hover{border-color:var(--murekkep);color:var(--murekkep);background:var(--sari)}
+@media(hover:none){.derin{min-height:44px}}
+
+.misafir-bas{padding:6px 0 30px;border-bottom:var(--hat-koyu);margin-bottom:30px}
+.mb-et{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--turkuaz)}
+.mb-ad{font-family:"Archivo Black",sans-serif;font-size:clamp(24px,4.6vw,36px);
+  margin:12px 0 0;letter-spacing:-.03em}
+.mb-alt{margin:14px 0 0;font-size:16.5px;line-height:1.6;color:var(--soluk);
+  max-width:560px}
+.mb-ozet{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:2px;background:rgba(20,17,15,.16);border:var(--hat);margin-top:24px}
+.mb-ozet > div{background:var(--yuzey);padding:16px;display:flex;
+  flex-direction:column;gap:6px}
+.mb-ozet b{font-family:"JetBrains Mono",monospace;font-size:16px}
+.mb-ozet span{font-family:"JetBrains Mono",monospace;font-size:9.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--soluk)}
+
+/* misafir kipinde teknik paneller gizlenir */
+body.misafir-kip #rektPanel,
+body.misafir-kip .halka-arac .katman[data-k="kapilar"],
+body.misafir-kip .halka-arac .katman[data-k="mundan"]{display:none}
+body.misafir-kip .kahraman-alt::after{content:" Teknik modül dökümü misafir kipinde gösterilmez.";color:var(--soluk)}
+
+.dinamik-arac{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-top:18px}
+.dinamik-arac label{flex:0 1 160px}
+.dinamik-arac .indir{margin-top:0}
+
+
+footer{margin-top:80px;padding-top:22px;border-top:var(--hat);
+  font-size:13.5px;line-height:1.65;color:var(--soluk)}
+
+/* ---------- dokunmatik temel ---------- */
+@media(hover:none){
+  /* Dokunmatikte hover yok: en az 44px hedef, gri parlama kapalı */
+  button,select,summary,input,.oneri,.katman,.harita,.ai-dugme{
+    -webkit-tap-highlight-color:rgba(224,48,30,.14)}
+  .katman,.harita,.oneri{min-height:44px;padding:11px 15px}
+  .gezinme a{min-height:44px}
+  .ai-dugme{min-height:40px;padding:9px 13px}
+  select,input{min-height:46px}
+  details.ek summary{min-height:44px;display:flex;align-items:center}
+  .kapat{width:44px;height:44px;font-size:22px}
+  .sohbet-giris button{min-height:52px}
+  .indir{min-height:46px}
+}
+
+@media(max-width:600px){
+  html{scroll-padding-top:64px}
+  .kap{padding:0 16px 84px}
+  .serlevha{padding:16px 0 4px}
+  /* Mobilde kahraman bölümü bir tam ekran yiyordu; forma erişimi kısalt. */
+  .kahraman{padding:24px 0 2px}
+  h1{font-size:clamp(28px,8.4vw,38px);line-height:1.06}
+  .kahraman-alt{margin-top:16px;font-size:16px;line-height:1.55}
+  .serit-meta{display:none}
+  .blok{margin-top:42px}
+  /* iOS 16px altı girdi fontunda sayfayı yakınlaştırır — engelle */
+  input,select{font-size:16px}
+  input[type=date],input[type=time],input[type=number]{font-size:16px}
+  /* tarih+saat ve enlem+boylam yan yana: form yarı yarıya kısalır */
+  .izgara{grid-template-columns:1fr 1fr;gap:14px}
+  .izgara > label:first-child{grid-column:1 / -1}
+  .mod-secim{flex-direction:column;align-items:stretch;gap:12px;padding:14px 0 18px}
+  .mod-secim label{flex:1 1 auto}
+  .hsatir{grid-template-columns:22px 1fr;gap:5px 11px;padding:14px 0}
+  .hsatir .rol{grid-column:2}
+  .hsatir .icerik{grid-column:2;font-size:16px}
+  .cift{grid-template-columns:1fr}
+  .kv{flex-direction:column;gap:2px}
+  .kv b{text-align:left}
+  .kutle{grid-template-columns:90px 1fr 50px;gap:10px;font-size:14px}
+  .halka-kap{padding:11px}
+  .halka-arac,.halka-harita{gap:8px}
+  .efsane{gap:10px 14px}
+  .efsane span{font-size:10.5px}
+  .kartlar{grid-template-columns:1fr}
+  .perde{padding:0}
+  .modal{border-radius:0;max-height:100dvh;height:100dvh;width:100%}
+  .modal-govde{padding:18px;font-size:16.5px}
+  .sohbet-giris{flex-direction:column}
+  .sohbet-giris input{border-bottom:var(--hat)}
+  .sohbet-akis{max-height:none;padding:16px}
+  .balon{max-width:100%}
+  .sohbet-ust{padding:12px 16px}
+  button.hesapla{width:100%;padding:17px}
+  .soru{font-size:clamp(22px,7vw,30px)}
+}
+
+/* çok dar ekran */
+@media(max-width:380px){
+  .izgara{grid-template-columns:1fr}
+  .kutle{grid-template-columns:78px 1fr 46px;font-size:13.5px}
+}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ciz{stroke-dasharray:var(--uz);stroke-dashoffset:var(--uz);animation:ciz 1.4s ease-out forwards}
+@keyframes ciz{to{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="giris" id="giris">
+  <div class="giris-ic">
+    <svg class="amblem" viewBox="0 0 44 44" aria-hidden="true" style="width:52px;height:52px">
+      <circle cx="22" cy="22" r="20.5" fill="none" stroke="#14110F" stroke-width="1.6"/>
+      <path d="M22 1.5A20.5 20.5 0 0 1 42.5 22H22Z" fill="#E0301E"/>
+      <path d="M22 22h20.5A20.5 20.5 0 0 1 22 42.5Z" fill="#1B4FA0"/>
+      <circle cx="22" cy="22" r="6.4" fill="#F2B705" stroke="#14110F" stroke-width="1.6"/>
+      <circle cx="22" cy="22" r="1.9" fill="#14110F"/>
+    </svg>
+    <h1 class="giris-baslik">İsa ile astrolojiye<br>farklı bakış</h1>
+    <p class="giris-alt">Nasıl devam etmek istersiniz?</p>
+    <div class="giris-secim">
+      <button type="button" class="rol-kart" data-rol="yonetici">
+        <span class="rol-ad">Yönetici</span>
+        <span class="rol-ac">Bütün hesaplama modüllerine tam erişim: alan
+          topolojisi, deneme modülleri, kadim katman, Şi'râ çevrimi,
+          Human Design ve bölüm bazlı AI analizleri.</span>
+      </button>
+      <button type="button" class="rol-kart misafir" data-rol="misafir">
+        <span class="rol-ad">Misafir</span>
+        <span class="rol-ac">Analiz modunu seçin, haritanızı görün ve
+          danışmana dilediğinizi sorun. Teknik modül dökümü gösterilmez.</span>
+      </button>
+    </div>
+    <div id="girisParola" style="display:none;margin-top:22px">
+      <label><span class="etiket">Yönetici parolası</span>
+        <input type="password" id="parola" autocomplete="current-password"></label>
+      <button type="button" class="hesapla" id="parolaGir" style="margin-top:14px">Gir</button>
+      <p class="ipucu" id="parolaHata" style="color:var(--kirmizi);display:none"></p>
+    </div>
+  </div>
+</div>
+
+<div class="kap" id="uygulama" style="display:none">
+
+<header class="serlevha">
+  <div class="ust-serit">
+    <div class="marka">
+      <svg class="amblem" viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="22" r="20.5" fill="none" stroke="#14110F" stroke-width="1.6"/>
+        <path d="M22 1.5A20.5 20.5 0 0 1 42.5 22H22Z" fill="#E0301E"/>
+        <path d="M22 22h20.5A20.5 20.5 0 0 1 22 42.5Z" fill="#1B4FA0"/>
+        <circle cx="22" cy="22" r="6.4" fill="#F2B705" stroke="#14110F" stroke-width="1.6"/>
+        <circle cx="22" cy="22" r="1.9" fill="#14110F"/>
+      </svg>
+      <div class="marka-yazi">
+        <span class="ad">İsa ile astrolojiye farklı bakış</span>
+      </div>
+    </div>
+    <div class="serit-meta">
+      <span>v4.2</span><span class="ayrac"></span>
+      <span>Swiss Ephemeris</span><span class="ayrac"></span>
+      <span id="uptime">hazır</span>
+    </div>
+  </div>
+
+  <div class="kahraman">
+    <h1>Doğum haritasını<br>bir <em>alan</em> gibi okur.</h1>
+    <p class="kahraman-alt">Bilgilerini gir, chat box'ı kullan, dilediğini sor.</p>
+  </div>
+</header>
+
+<form class="blok" id="form" autocomplete="off">
+  <div class="blok-bas"><i class="im im-daire" style="background:var(--kirmizi)"></i>
+    <span class="no">01</span><h2>Doğum verisi</h2></div>
+  <div class="mod-secim">
+    <label><span class="etiket">Analiz modu</span>
+      <select id="mod">
+        <option value="kisisel">Kişisel</option>
+        <option value="sinastri">Sinastri — iki harita üst üste</option>
+        <option value="kompozit">Kompozit — ilişkinin kendi haritası</option>
+      </select></label>
+    <p class="mod-aciklama" id="modAciklama">Tek doğum haritası: Kara Delik, Ak Delik ve Berzah kişinin kendi alanından çıkar.</p>
+  </div>
+
+  <div class="kisi-bas" id="kisiBasA" style="display:none">
+    <i style="background:var(--kirmizi)"></i><span>Kişi A</span></div>
+  <div class="izgara">
+    <label><span class="etiket">Ad</span><input id="ad" value="Danışan"></label>
+    <label><span class="etiket">Tarih</span><input type="date" id="tarih" value="1990-06-21" required></label>
+    <label><span class="etiket">Saat</span><input type="time" id="saat" value="14:30" required></label>
+    <label><span class="etiket">İl</span><select id="il"></select></label>
+  </div>
+  <div class="izgara" style="margin-top:18px">
+    <label><span class="etiket">İlçe</span><select id="ilce"></select></label>
+    <label><span class="etiket">Enlem (K +)</span><input type="number" inputmode="decimal" id="enlem" step="0.0001" value="40.8000" required></label>
+    <label><span class="etiket">Boylam (D +)</span><input type="number" inputmode="decimal" id="boylam" step="0.0001" value="29.4333" required></label>
+  </div>
+  <div class="izgara" style="margin-top:18px">
+    <label><span class="etiket">Saat dilimi</span><select id="tz"></select></label>
+    <label><span class="etiket">Ev sistemi</span>
+      <select id="ev"><option value="P">Placidus</option><option value="W">Whole Sign</option>
+      <option value="K">Koch</option><option value="R">Regiomontanus</option></select></label>
+  </div>
+
+  <div id="tzOnizleme" class="onizleme">Saat dilimi çözülüyor…</div>
+
+  <details class="ek" id="rektPanel">
+    <summary>Doğum saatimden emin değilim — olaylardan çöz</summary>
+    <p class="ipucu" style="margin-top:12px">Saatin yuvarlaksa (07:00, 12:30)
+      muhtemelen tahmindir. Hayatında <b>keskin tarihli</b> 3–6 olay yaz; sistem
+      aday saatleri tarayıp hangisinin bu olaylara oturduğunu bulur. Sonuç kesin
+      değilse saatin <b>değiştirilmez</b>.</p>
+    <div id="olayListe"></div>
+    <button type="button" class="indir" id="olayEkle" style="margin-top:12px">+ Olay ekle</button>
+  </details>
+
+  <details class="ek">
+    <summary id="ekOzetA">Ek katmanlar</summary>
+    <div class="izgara">
+      <label><span class="etiket">Tam ad (ebced)</span><input id="isim" placeholder="nüfustaki imlâ"></label>
+      <label><span class="etiket">Anne adı</span><input id="anne" placeholder="isteğe bağlı"></label>
+      <label><span class="etiket">Solar Return yılı</span><input type="number" inputmode="numeric" id="sryil" value="2026"></label>
+      <label><span class="etiket">Ofseti elle ez</span><input type="number" inputmode="decimal" id="ofset" step="0.25" placeholder="boş bırakın"></label>
+    </div>
+    <p class="ipucu">Ofseti yalnız saat diliminin yanlış çözüldüğünden eminseniz doldurun.
+      Boş bırakılırsa IANA veritabanı yaz saati tarihçesini kendisi uygular.</p>
+  </details>
+
+  <div id="kisiB" style="display:none">
+    <div class="kisi-bas"><i style="background:var(--mavi)"></i><span>Kişi B</span></div>
+    <div class="izgara">
+      <label><span class="etiket">Ad</span><input id="ad2" value="Eş"></label>
+      <label><span class="etiket">Tarih</span><input type="date" id="tarih2" value="1992-04-11"></label>
+      <label><span class="etiket">Saat</span><input type="time" id="saat2" value="09:20"></label>
+      <label><span class="etiket">İl</span><select id="il2"></select></label>
+    </div>
+    <div class="izgara" style="margin-top:18px">
+      <label><span class="etiket">İlçe</span><select id="ilce2"></select></label>
+      <label><span class="etiket">Enlem (K +)</span><input type="number" inputmode="decimal" id="enlem2" step="0.0001" value="41.0082"></label>
+      <label><span class="etiket">Boylam (D +)</span><input type="number" inputmode="decimal" id="boylam2" step="0.0001" value="28.9784"></label>
+      <label><span class="etiket">Saat dilimi</span><select id="tz2"></select></label>
+    </div>
+    <div id="tzOnizleme2" class="onizleme">—</div>
+    <details class="ek">
+      <summary>Kişi B — ek katmanlar</summary>
+      <div class="izgara">
+        <label><span class="etiket">Tam ad (ebced)</span><input id="isim2" placeholder="nüfustaki imlâ"></label>
+        <label><span class="etiket">Anne adı</span><input id="anne2" placeholder="isteğe bağlı"></label>
+        <label><span class="etiket">Solar Return yılı</span><input type="number" inputmode="numeric" id="sryil2" placeholder="örn. 2026"></label>
+        <label><span class="etiket">Ofseti elle ez</span><input type="number" inputmode="decimal" id="ofset2" step="0.25" placeholder="boş bırakın"></label>
+      </div>
+    </details>
+  </div>
+  <p class="ipucu">Saat yuvarlaksa (07:00, 12:30) muhtemelen tahmindir. Ev katmanı ±15 dakikadan sonra güvenilmez; Berzah kararsız denge noktasıdır, girdi hatası çıktıda büyür.</p>
+
+  <button class="hesapla" id="btn" type="submit">Haritamı yorumla</button>
+  <div class="durum" id="durum" style="display:none"></div>
+</form>
+
+<main id="sonuc"></main>
+
+<footer>
+  Model dili semboliktir. “Kara delik”, “Einstein–Rosen”, “LQC”, “528 Hz” ifadeleri
+  BERZAH’ın biçimsel terminolojisidir; fiziksel nedensellik iddiası taşımaz.
+  Kadim katman ömür, ölüm tarihi veya tıbbî teşhis üretmez.
+</footer>
+</div>
+
+<script>
+const TZLER=["Europe/Istanbul","Europe/Berlin","Europe/London","Europe/Paris",
+"Europe/Amsterdam","Europe/Vienna","Europe/Moscow","Europe/Athens","Europe/Sofia",
+"Asia/Baku","Asia/Tbilisi","Asia/Tehran","Asia/Baghdad","Asia/Riyadh","Asia/Dubai",
+"Africa/Cairo","America/New_York","America/Chicago","America/Los_Angeles","UTC"];
+
+const $=id=>document.getElementById(id);
+
+/* ---- ROL ---- */
+let ROL="yonetici", OTURUM=null;
+/* Misafir kategorileri sunucudan gelir (tek kaynak). Derinleştirme düğmesi
+   mevcut bölüm analizi ucunu kullanır; eşleme burada. */
+let MIS_KAT=[];
+const MIS_BOLUM={dongu:"hukum",catal:"catal",egilim:"kutleler",
+  direnc:"topoloji",gizli:"hudud",donem:"sira",nefes:"kabzbast",
+  doku:"deneme",cag:"kadim",karar:"hd"};
+(async function kategorileriYukle(){
+  try{
+    const r=await fetch("/api/v1/misafir-kategoriler");
+    MIS_KAT=(await r.json()).kategoriler||[];
+  }catch(e){ MIS_KAT=[]; }
+})();
+
+(async function girisKur(){
+  let parolaGerekli=false;
+  try{ const r=await fetch("/api/v1/rol-bilgi"); parolaGerekli=(await r.json()).parola_gerekli; }catch(e){}
+  document.querySelectorAll(".rol-kart").forEach(b=>b.onclick=async()=>{
+    const rol=b.dataset.rol;
+    if(rol==="yonetici"){
+      // Yönetici seçilince DAİMA parola sorulur. Sunucuda ADMIN_SIFRE
+      // tanımlı değilse bu açıkça söylenir; sessizce içeri almak,
+      // korumanın var sanılmasına yol açıyordu.
+      $("girisParola").style.display="block";
+      $("parolaHata").style.display=parolaGerekli?"none":"block";
+      if(!parolaGerekli)$("parolaHata").textContent=
+        "Sunucuda ADMIN_SIFRE tanımlı değil — giriş korumasız. "+
+        "Render'da bu değişkeni ekleyip yeniden dağıtın.";
+      $("parola").focus();
+      return;
+    }
+    baslat(rol);
+  });
+  $("parolaGir").onclick=async()=>{
+    try{
+      const r=await fetch("/api/v1/rol-dogrula",{method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({parola:$("parola").value})});
+      if(!r.ok)throw new Error((await r.json()).detail||"Parola hatalı");
+      baslat("yonetici");
+    }catch(e){ $("parolaHata").textContent=e.message; $("parolaHata").style.display="block"; }
+  };
+  $("parola").addEventListener("keydown",e=>{if(e.key==="Enter")$("parolaGir").click();});
+})();
+
+function baslat(rol){
+  ROL=rol;
+  $("giris").style.display="none";
+  $("uygulama").style.display="block";
+  document.body.classList.toggle("misafir-kip", rol==="misafir");
+  const ser=document.querySelector(".serit-meta");
+  if(ser)ser.innerHTML=`<span>${rol==="misafir"?"Misafir":"Yönetici"}</span>`+
+    `<span class="ayrac"></span><button type="button" class="rol-rozet" id="rolDegis">rol değiştir</button>`;
+  const rd=$("rolDegis");
+  if(rd)rd.onclick=()=>{ $("giris").style.display="flex"; $("uygulama").style.display="none";
+    $("sonuc").style.display="none"; $("sonuc").innerHTML=""; SON_ANALIZ=null; OTURUM=null; };
+}
+
+const tzSel=$("tz"), tzSel2=$("tz2");
+[tzSel,tzSel2].forEach(el=>TZLER.forEach(z=>el.add(new Option(z,z))));
+
+/* ---- 81 il / 1037 ilçe: sunucudan yüklenir ---- */
+let YERLER=[];
+async function yerleriYukle(){
+  try{
+    const r=await fetch("/api/v1/yerler");
+    const d=await r.json(); YERLER=d.iller||[];
+  }catch(e){ YERLER=[]; }
+  [["il","ilce",40.8022,29.4360,"Kocaeli","Gebze"],
+   ["il2","ilce2",41.0082,28.9784,"İstanbul",null]].forEach(([ilId,ilceId,,,vIl,vIlce])=>{
+    const ilSel=$(ilId); ilSel.innerHTML="";
+    YERLER.forEach((v,i)=>ilSel.add(new Option(v.il,i)));
+    const idx=YERLER.findIndex(v=>v.il===vIl);
+    ilSel.value=idx>=0?idx:0;
+    ilceDoldur(ilId,ilceId,vIlce);
+    ilSel.onchange=()=>{ilceDoldur(ilId,ilceId,null);};
+  });
+}
+function ilceDoldur(ilId,ilceId,tercih){
+  const v=YERLER[+$(ilId).value]; const sel=$(ilceId); sel.innerHTML="";
+  if(!v)return;
+  if(v.merkez) sel.add(new Option("(il merkezi)","m"));
+  v.ilceler.forEach((d,i)=>sel.add(new Option(d.ad+(d.s?" ⚠":""),i)));
+  if(tercih){const j=v.ilceler.findIndex(d=>d.ad===tercih); if(j>=0)sel.value=j;}
+  sel.onchange=()=>koordinatUygula(ilId,ilceId);
+  koordinatUygula(ilId,ilceId);
+}
+function koordinatUygula(ilId,ilceId){
+  const v=YERLER[+$(ilId).value]; if(!v)return;
+  const s=$(ilceId).value;
+  const nokta=(s==="m")?v.merkez:v.ilceler[+s];
+  if(!nokta)return;
+  const ikinci=ilId==="il2";
+  $(ikinci?"enlem2":"enlem").value=(+nokta.lat).toFixed(4);
+  $(ikinci?"boylam2":"boylam").value=(+nokta.lon).toFixed(4);
+  ikinci?onizle2():onizle();
+}
+yerleriYukle();
+
+/* ---- analiz modu ---- */
+const MOD_ACIKLAMA={
+  kisisel:"Tek doğum haritası: Kara Delik, Ak Delik ve Berzah kişinin kendi alanından çıkar.",
+  sinastri:"İki harita üst üste konur: çapraz açılar, ev bindirmeleri ve her kişinin alanının ötekince ne kadar büküldüğü ölçülür.",
+  kompozit:"İki haritanın orta noktalarından üçüncü bir harita kurulur — ilişkinin kendi Kara Deliği ve Berzahı."};
+function modDegisti(){
+  const m=$("mod").value;
+  $("modAciklama").textContent=MOD_ACIKLAMA[m];
+  const ikili=(m!=="kisisel");
+  $("kisiB").style.display=ikili?"block":"none";
+  $("kisiBasA").style.display=ikili?"flex":"none";
+  $("btn").textContent=ikili?(m==="sinastri"?"Sinastriyi yorumla":"Kompoziti yorumla"):"Haritamı yorumla";
+  $("ekOzetA").textContent=ikili?"Kişi A — ek katmanlar":"Ek katmanlar";
+}
+$("mod").addEventListener("change",modDegisti);
+modDegisti();
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const say=v=>v==null?"—":v;
+
+function girdiTopla(ek){
+  const sf=ek?"2":"";
+  const [Y,M,D]=$("tarih"+sf).value.split("-").map(Number);
+  const [h,mi]=$("saat"+sf).value.split(":").map(Number);
+  const g={name:$("ad"+sf).value||(ek?"B":"Danışan"),year:Y,month:M,day:D,hour:h,minute:mi,
+    lat:parseFloat($("enlem"+sf).value),lng:parseFloat($("boylam"+sf).value),
+    house_system:$("ev").value,months:18,days:365};
+  const of=parseFloat($("ofset"+sf).value);
+  if(!isNaN(of))g.tz_offset=of; else g.tz_name=(ek?tzSel2:tzSel).value;
+  const isim=$("isim"+sf).value.trim(); if(isim)g.isim=isim;
+  const anne=$("anne"+sf).value.trim(); if(anne)g.anne=anne;
+  const sr=parseInt($("sryil"+sf).value); if(sr)g.sr_year=sr;
+  return g;
+}
+
+/* ---- rektifikasyon olay satırları ---- */
+function olaySatir(tarih,ad){
+  const d=document.createElement("div"); d.className="olay-satir";
+  d.innerHTML=`<label><span class="etiket">Tarih</span>
+      <input type="date" class="olayTarih" value="${esc(tarih||"")}"></label>
+    <label><span class="etiket">Ne oldu</span>
+      <input class="olayAd" placeholder="taşınma, iş değişimi, kayıp…" value="${esc(ad||"")}"></label>
+    <button type="button" title="Sil">×</button>`;
+  d.querySelector("button").onclick=()=>d.remove();
+  return d;
+}
+function olaylariTopla(){
+  return [...document.querySelectorAll(".olay-satir")].map(r=>({
+    tarih:r.querySelector(".olayTarih").value,
+    ad:r.querySelector(".olayAd").value.trim()
+  })).filter(o=>o.tarih);
+}
+if($("olayEkle")){
+  $("olayEkle").onclick=()=>$("olayListe").appendChild(olaySatir());
+  for(let i=0;i<3;i++)$("olayListe").appendChild(olaySatir());
+}
+
+let onizleZaman=null;
+async function onizle(){
+  const kutu=$("tzOnizleme");
+  let g; try{g=girdiTopla();}catch(_){return;}
+  if(!g.year||isNaN(g.lat)||isNaN(g.lng)){kutu.textContent="Tarih ve koordinat bekleniyor…";return;}
+  try{
+    const r=await fetch("/api/v1/tz-check",{method:"POST",
+      headers:{"Content-Type":"application/json"},body:JSON.stringify(g)});
+    const d=await r.json();
+    if(!r.ok){kutu.className="onizleme uyari";kutu.textContent=d.detail||"Doğrulanamadı";return;}
+    kutu.className="onizleme"+(d.uyarilar.length?" uyari":"");
+    kutu.innerHTML=`<b>${esc(d.yerel_saat)}</b> yerel → <b>${esc(d.utc_karsiligi)}</b><br>`+
+      `${esc(d.kaynak)}<br>${d.enlem.toFixed(4)}°K &nbsp; ${d.boylam.toFixed(4)}°D`+
+      d.uyarilar.map(u=>`<span class="u">${esc(u)}</span>`).join("");
+  }catch(err){kutu.className="onizleme uyari";kutu.textContent="Doğrulama başarısız: "+err.message;}
+}
+let onizleZaman2=null;
+async function onizle2(){
+  const kutu=$("tzOnizleme2");
+  let g; try{g=girdiTopla(true);}catch(_){return;}
+  if(!g.year||isNaN(g.lat)||isNaN(g.lng)){kutu.textContent="Tarih ve koordinat bekleniyor…";return;}
+  try{
+    const r=await fetch("/api/v1/tz-check",{method:"POST",
+      headers:{"Content-Type":"application/json"},body:JSON.stringify(g)});
+    const d=await r.json();
+    if(!r.ok){kutu.className="onizleme uyari";kutu.textContent=d.detail||"Doğrulanamadı";return;}
+    kutu.className="onizleme"+(d.uyarilar.length?" uyari":"");
+    kutu.innerHTML=`<b>${esc(d.yerel_saat)}</b> yerel → <b>${esc(d.utc_karsiligi)}</b><br>`+
+      `${esc(d.kaynak)}<br>${d.enlem.toFixed(4)}°K &nbsp; ${d.boylam.toFixed(4)}°D`+
+      d.uyarilar.map(u=>`<span class="u">${esc(u)}</span>`).join("");
+  }catch(err){kutu.className="onizleme uyari";kutu.textContent="Doğrulama başarısız: "+err.message;}
+}
+["tarih","saat","enlem","boylam","ofset"].forEach(id=>
+  $(id).addEventListener("input",()=>{clearTimeout(onizleZaman);onizleZaman=setTimeout(onizle,350);}));
+["tarih2","saat2","enlem2","boylam2","ofset2"].forEach(id=>
+  $(id).addEventListener("input",()=>{clearTimeout(onizleZaman2);onizleZaman2=setTimeout(onizle2,350);}));
+tzSel.addEventListener("change",onizle);
+tzSel2.addEventListener("change",onizle2);
+onizle();
+
+document.getElementById("form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const btn=$("btn"), durum=$("durum"), mod=$("mod").value;
+  const eskiEtiket=btn.textContent;
+  const govde=girdiTopla();
+
+  govde.yorumla=(ROL!=="misafir"); govde.model=seciliModel();
+  govde.rol=ROL;
+  const olaylar=olaylariTopla();
+  if($("rektPanel") && $("rektPanel").open && olaylar.length>=3){
+    govde.rektifiye=true; govde.olaylar=olaylar;
+  }
+  let uc="/api/v1/full", yuk=govde;
+  if(mod!=="kisisel"){ uc="/api/v1/iliski"; yuk={mod:mod,rol:ROL,a:govde,b:girdiTopla(true)}; }
+
+  btn.disabled=true;btn.textContent="Yorumlanıyor…";
+  durum.style.display="block";durum.className="durum";
+  durum.textContent=govde.rektifiye
+    ?"Aday saatler taranıyor, olaylara oturan saat aranıyor…"
+    :mod==="kisisel"
+    ?"Harita kuruluyor, alan taranıyor ve yorum yazılıyor…"
+    :"İki harita kuruluyor, alanlar üst üste bindiriliyor…";
+  try{
+    const r=await fetch(uc,{method:"POST",
+      headers:{"Content-Type":"application/json"},body:JSON.stringify(yuk)});
+    const d=await r.json();
+    if(!r.ok)throw new Error(d.detail||("Sunucu "+r.status));
+    durum.style.display="none";
+    SON_ANALIZ=d; OTURUM=d.oturum||null;
+    SON_MOD={kisisel:"Kişisel",sinastri:"Sinastri",kompozit:"Kompozit"}[mod];
+    ciz(d);
+    $("sonuc").style.display="block";
+    $("sonuc").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(err){
+    durum.className="durum hata";
+    durum.textContent="Hesaplanamadı: "+err.message+" — tarih, saat ve konumu kontrol edin.";
+  }finally{btn.disabled=false;btn.textContent=eskiEtiket;}
+});
+
+/* ============ imza: Φ ALAN HALKASI ============ */
+const BURC=["Koç","Boğa","İkizler","Yengeç","Aslan","Başak","Terazi","Akrep","Yay","Oğlak","Kova","Balık"];
+const BURC_GLIF=["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"];
+// unsur tinti: ateş / toprak / hava / su — renk süs değil, bilgi
+const UNSUR_TINT=["rgba(224,48,30,.14)","rgba(30,158,138,.14)","rgba(242,183,5,.20)","rgba(27,79,160,.12)"];
+const GLIF={"Güneş":"☉","Ay":"☽","Merkür":"☿","Venüs":"♀","Mars":"♂","Jüpiter":"♃",
+  "Satürn":"♄","Uranüs":"♅","Neptün":"♆","Plüton":"♇"};
+
+/* Katmanlı, etkileşimli alan halkası.
+   Katmanlar: ALAN (Φ) · AÇILAR (majör açı ağı) · EVLER (ev uçları ve numaraları)
+              KAPILAR (64 heksagram) · MUNDAN (açısallık/Gauquelin ağırlığı)
+   Gezegenin üzerine gelince ayrıntı paneli dolar. */
+let HALKA_VERI=null, HALKA_KATMAN={alan:true,evler:true,noktalar:true,dereceler:false,acilar:false,deklinasyon:false,kapilar:false,mundan:false};
+let HUDUD=null;   // deklinasyon katmanı verisi (halkada çizilir)
+let HALKA_SETI=[], HALKA_SECIM=0, VURGU=null;
+let CIFT="kapali";   // kapali | transit | sr — dış halka kaynağı
+let TRANSIT=null, TAMEKRAN=false;
+
+/* Analiz çıktısından çizilebilir haritaları toplar: natal, Solar Return,
+   ilişki modunda A / B / Kompozit ve varsa onların SR haritaları. */
+/* Misafir kipinde hesaplanmış noktaların teknik adları gizlenir. */
+const NOKTA_SADE={"Kara Delik":"Asıl sebep","Ak Delik":"Dile gelen yan",
+  "Berzah":"Karar eşiği","Kader Rezonansı":"Yön duygusu","Anti-KRN":"Karşı çekim",
+  "Vahdet":"Toplanma noktası","Süveyda":"Sağlam merkez","İcâbet":"Açık kapı",
+  "Noksan":"İnşa alanı","Ayna Ekseni":"Yansıma ekseni","Şi'râ":"Sabit yıldız"};
+function noktaAdi(a){ return (ROL==="misafir" && NOKTA_SADE[a]) || a; }
+
+function halkaSeti(d){
+  const set=[];
+  const ek=(ad,v2,not)=>{ if(v2&&v2.phi_alani) set.push({ad:ad,v2:v2,not:not||""}); };
+  ek("Natal", d.berzah_v2);
+  if(d.solar_v2&&d.solar_v2.berzah_v2) ek("Solar Return "+d.solar_v2.yil,d.solar_v2.berzah_v2,d.solar_v2.an);
+  const adA=((d.girdi||{}).A||{}).ad||"Kişi A", adB=((d.girdi||{}).B||{}).ad||"Kişi B";
+  ek(adA, d.A_berzah); ek(adB, d.B_berzah);
+  if(d.A_solar_v2) ek(adA+" · SR "+d.A_solar_v2.yil, d.A_solar_v2.berzah_v2, d.A_solar_v2.an);
+  if(d.B_solar_v2) ek(adB+" · SR "+d.B_solar_v2.yil, d.B_solar_v2.berzah_v2, d.B_solar_v2.an);
+  if(d.kompozit) ek("Kompozit", d.kompozit.berzah_v2);
+  return set;
+}
+
+const HALKA_ACILAR=[[0,"☌",8],[60,"⚹",5],[90,"□",7],[120,"△",7],[180,"☍",8]];
+
+function halkaCiz(){
+  const v2=HALKA_VERI; if(!v2)return "";
+  // Kuşaklar çakışmayacak biçimde ayrıldı: burç 168-186, hesaplanan
+  // noktalar 146-162, gezegenler 106-140, Φ alanı 44-100.
+  const CX=200,CY=200,R_DIS=186,R_BURC=168,R_IC=140,R_ORTA=72,GENLIK=28;
+  const P=v2.phi_alani.ornek;
+  /* KLASİK HARİTA DÜZENİ: Yükselen SOLDA (saat 9 yönü), evler saat yönünün
+     TERSİNE ilerler. Önceden çark 0° Koç tepede sabitti; bu astronomik bir
+     çizim, astrolojik değil. Artık çark, ASC ekranın soluna gelecek biçimde
+     döndürülür ve 1. ev doğrudan Yükselen'den başlar. */
+  const ASC=(v2.asc!=null?v2.asc:(v2.ev_uclari&&v2.ev_uclari[0])||0);
+  const xy=(lon,r)=>{
+    // ekran açısı: (lon - ASC) kadar ilerle, sıfır noktası solda (180°)
+    const a=(180-(lon-ASC))*Math.PI/180;
+    return[CX+r*Math.cos(a),CY+r*Math.sin(a)];
+  };
+  const yay=(l1,l2,r1,r2)=>{
+    const [x1,y1]=xy(l1,r2),[x2,y2]=xy(l2,r2),[x3,y3]=xy(l2,r1),[x4,y4]=xy(l1,r1);
+    const buyuk=((l2-l1+360)%360)>180?1:0;
+    // xy() artık ters yönde ilerliyor; süpürme bayrağı da tersine çevrildi
+    return `M${x1},${y1} A${r2},${r2} 0 ${buyuk} 0 ${x2},${y2} L${x3},${y3} A${r1},${r1} 0 ${buyuk} 1 ${x4},${y4} Z`;
+  };
+  const yaricap=p=>R_ORTA+GENLIK*(0.5-p)*2;
+  let g="";
+
+  // burç kadranı — glif + derece taksimatı (profesyonel çark standardı)
+  for(let i=0;i<12;i++){
+    g+=`<path d="${yay(i*30,(i+1)*30,R_BURC,R_DIS)}" fill="${UNSUR_TINT[i%4]}" stroke="rgba(20,17,15,.28)" stroke-width="1"/>`;
+    const [tx,ty]=xy(i*30+15,(R_BURC+R_DIS)/2);
+    g+=`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="13" fill="#14110F" text-anchor="middle" dominant-baseline="central">${BURC_GLIF[i]}</text>`;
+  }
+  // derece taksimatı: 1° küçük, 5° orta, 10° uzun
+  for(let d=0;d<360;d++){
+    const uz=(d%10===0)?6:(d%5===0)?4:2;
+    const [x1,y1]=xy(d,R_BURC),[x2,y2]=xy(d,R_BURC-uz);
+    g+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(20,17,15,${d%10===0?.42:d%5===0?.3:.16})" stroke-width="${d%10===0?0.9:0.6}"/>`;
+  }
+
+  // KATMAN: kapılar (64 heksagram dilimi)
+  if(HALKA_KATMAN.kapilar){
+    for(let k=0;k<64;k++){
+      const a1=(302+k*5.625)%360;
+      const [x1,y1]=xy(a1,R_BURC),[x2,y2]=xy(a1,R_BURC-9);
+      g+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(27,79,160,.5)" stroke-width="1"/>`;
+    }
+    (v2.yapisal_ikizler||[]).forEach(t=>{
+      const a=(v2.kutleler.find(m=>m.gezegen===t.a)||{}).lon;
+      const b=(v2.kutleler.find(m=>m.gezegen===t.b)||{}).lon;
+      if(a==null||b==null)return;
+      const [x1,y1]=xy(a,R_IC-18),[x2,y2]=xy(b,R_IC-18);
+      g+=`<path d="M${x1},${y1} Q200,200 ${x2},${y2}" fill="none" stroke="#1B4FA0" stroke-width="1.6" stroke-dasharray="4 4" opacity=".75"/>`;
+    });
+  }
+
+  // KATMAN: evler
+  if(HALKA_KATMAN.evler && v2.ev_uclari){
+    v2.ev_uclari.forEach((c,i)=>{
+      const [x1,y1]=xy(c,R_ORTA+GENLIK+6),[x2,y2]=xy(c,R_BURC);
+      const kose=(i%3===0);
+      g+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#14110F" stroke-width="${kose?2:0.9}" opacity="${kose?.85:.4}"/>`;
+      const orta=v2.ev_uclari[(i+1)%12];
+      const yay_orta=(c+((orta-c+360)%360)/2)%360;
+      const [tx,ty]=xy(yay_orta,R_IC-44);
+      g+=`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="8.5" fill="rgba(20,17,15,.55)" text-anchor="middle" dominant-baseline="central" font-family="JetBrains Mono,monospace">${i+1}</text>`;
+    });
+  }
+
+  // KATMAN: açılar (bir gezegen seçiliyse otomatik açılır)
+  if(HALKA_KATMAN.acilar || VURGU){
+    const K=v2.kutleler;
+    for(let i=0;i<K.length;i++)for(let j=i+1;j<K.length;j++){
+      let d=Math.abs(K[i].lon-K[j].lon)%360; if(d>180)d=360-d;
+      for(const [ang,gl,orb] of HALKA_ACILAR){
+        const o=Math.abs(d-ang);
+        if(o<=orb){
+          const renk=(ang===90||ang===180)?"#E0301E":(ang===0?"#14110F":"#1E9E8A");
+          const [x1,y1]=xy(K[i].lon,R_ORTA+GENLIK),[x2,y2]=xy(K[j].lon,R_ORTA+GENLIK);
+          const vur=!VURGU||K[i].gezegen===VURGU||K[j].gezegen===VURGU;
+          g+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${renk}" stroke-width="${((vur?2.6:1.2)*(1-o/orb)+0.4).toFixed(2)}" opacity="${vur?0.95:0.16}"/>`;
+          break;
+        }
+      }
+    }
+  }
+
+  // KATMAN: deklinasyon — paralel bağlar ve hudûd dışı cisimler
+  // Bunlar boylamda görünmez; çarkta gösterilmezse hiç fark edilmezler.
+  if(HALKA_KATMAN.deklinasyon && HUDUD && HUDUD.paralel){
+    const konum={}; (v2.kutleler||[]).forEach(m=>konum[m.gezegen]=m.lon);
+    (HUDUD.paralel.temaslar||[]).forEach(t=>{
+      const l1=konum[t.a], l2=konum[t.b];
+      if(l1==null||l2==null)return;
+      const [x1,y1]=xy(l1,R_ORTA+GENLIK+10),[x2,y2]=xy(l2,R_ORTA+GENLIK+10);
+      const renk=(t.tur==="paralel")?"#1B4FA0":"#8B5CF6";
+      g+=`<path d="M${x1.toFixed(1)},${y1.toFixed(1)} Q200,200 ${x2.toFixed(1)},${y2.toFixed(1)}" fill="none" stroke="${renk}" stroke-width="${t.gizli?2:1}" stroke-dasharray="${t.gizli?"":"3 3"}" opacity="${t.gizli?.85:.4}"/>`;
+    });
+    const oob=new Set(((HUDUD.hudud_disi||{}).hudud_disi||[]).map(x=>x.cisim));
+    (v2.kutleler||[]).forEach(m=>{
+      if(!oob.has(m.gezegen))return;
+      const [ox,oy]=xy(m.lon,R_DIS+1);
+      g+=`<circle cx="${ox.toFixed(1)}" cy="${oy.toFixed(1)}" r="4.5" fill="none" stroke="#8B5CF6" stroke-width="2"/>`;
+    });
+  }
+
+  // KATMAN: Φ alanı
+  if(HALKA_KATMAN.alan){
+    let yol="";
+    for(let i=0;i<=360;i++){const [x,y]=xy(i,yaricap(P[i%360]));yol+=(i?"L":"M")+x.toFixed(1)+","+y.toFixed(1);}
+    g+=`<circle cx="200" cy="200" r="${R_ORTA}" fill="none" stroke="rgba(20,17,15,.16)" stroke-width="1" stroke-dasharray="2 6"/>`;
+    g+=`<path d="${yol}Z" fill="rgba(20,17,15,.045)" stroke="#14110F" stroke-width="2"/>`;
+  }
+
+  // gezegenler
+  const sirali=[...v2.kutleler].sort((a,b)=>a.lon-b.lon);
+  const KADEME=[R_IC-2,R_IC-16,R_IC-30];
+  let sonLon=-99,kat=0;
+  sirali.forEach(m=>{
+    kat=(m.lon-sonLon<14)?(kat+1)%3:0; sonLon=m.lon;
+    const r=KADEME[kat],[x,y]=xy(m.lon,r);
+    const yc=7.5+Math.min(3.5,Math.abs(m.m)*0.5);
+    const [lx,ly]=xy(m.lon,R_IC+6);
+    // mundan katmanı: açısallık ağırlığını halka kalınlığıyla göster
+    const ang=(m.bilesenler&&m.bilesenler["açısal"])||1;
+    const vurgu=HALKA_KATMAN.mundan?Math.max(0,(ang-1))*4.5:0;
+    if(vurgu>0.3)g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(yc+vurgu).toFixed(1)}" fill="none" stroke="#F2B705" stroke-width="2.4" opacity=".85"/>`;
+    g+=`<line x1="${lx.toFixed(1)}" y1="${ly.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(20,17,15,.28)" stroke-width="1"/>`;
+    g+=`<g class="gez" data-ad="${esc(m.gezegen)}" style="cursor:pointer">
+      <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(yc+7).toFixed(1)}" fill="transparent"/>
+      <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${yc.toFixed(1)}" fill="#FFFFFF" stroke="${m.retro?'#E0301E':'#14110F'}" stroke-width="1.4"/>
+      <text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="10" fill="${m.retro?'#E0301E':'#14110F'}" text-anchor="middle" dominant-baseline="central">${GLIF[m.gezegen]||"·"}</text>${
+        m.retro?`<text x="${(x+yc+0.5).toFixed(1)}" y="${(y-yc+1.5).toFixed(1)}" font-size="7.5" fill="#E0301E" text-anchor="middle" dominant-baseline="central">℞</text>`:""}</g>`;
+    // Derece etiketi ayrı katman: çark zaten kalabalık, varsayılan kapalı.
+    // Açıkken her gezegenin kendi kademesinde, dairenin hemen içinde yazılır.
+    if(HALKA_KATMAN.dereceler){
+      const [dx,dy]=xy(m.lon,r-yc-6.5);
+      const der=Math.floor(m.lon%30), dak=Math.round((m.lon%1)*60)%60;
+      g+=`<text x="${dx.toFixed(1)}" y="${dy.toFixed(1)}" font-size="6" fill="rgba(20,17,15,.72)" text-anchor="middle" dominant-baseline="central" font-family="JetBrains Mono,monospace">${der}°${String(dak).padStart(2,"0")}</text>`;
+    }
+  });
+
+  // KATMAN: hesaplanan noktalar (KRN, Vahdet, Süveyda, İcâbet, Noksan, Şi'râ…)
+  // Bunlar cisim değil, türetilmiş yerlerdir; çark üzerinde gezegen gibi
+  // konumlanır ve gezegenlerle açı yaparlar.
+  if(HALKA_KATMAN.noktalar && v2.noktalar){
+    // nokta–gezegen açıları
+    (v2.nokta_acilari||[]).forEach(a=>{
+      const [x1,y1]=xy(a.n_lon,R_ORTA+GENLIK+4),[x2,y2]=xy(a.h_lon,R_ORTA+GENLIK+4);
+      const renk=(a.aci==="Kare"||a.aci==="Karşıt")?"#E0301E":
+                 (a.aci==="Kavuşum"?"#14110F":"#1E9E8A");
+      const vur=!VURGU||a.kod===VURGU||a.hedef_kod===VURGU||a.hedef===VURGU;
+      g+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${renk}" stroke-width="${vur?2.2:0.8}" stroke-dasharray="3 3" opacity="${vur?0.9:0.14}"/>`;
+    });
+    const nsir=[...v2.noktalar].sort((a,b)=>a.lon-b.lon);
+    let nson=-99,nkat=0;
+    const NK=[R_BURC-8,R_BURC-22];
+    nsir.forEach(nk=>{
+      nkat=(nk.lon-nson<12)?(nkat+1)%2:0; nson=nk.lon;
+      const r=NK[nkat],[x,y]=xy(nk.lon,r);
+      const [lx,ly]=xy(nk.lon,R_BURC-1);
+      g+=`<line x1="${lx.toFixed(1)}" y1="${ly.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(242,183,5,.7)" stroke-width="1"/>`;
+      g+=`<g class="nkt" data-kod="${esc(nk.kod)}" style="cursor:pointer">
+        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="transparent"/>
+        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="#F2B705" stroke="#14110F" stroke-width="1.2"/>
+        <text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="8" fill="#14110F" text-anchor="middle" dominant-baseline="central">${nk.glif}</text></g>`;
+    });
+  }
+
+  // ÇİFT ÇARK — dış halka. Profesyonel yazılımların bi-wheel'i: içeride
+  // natal, dışarıda transit ya da Solar Return. Zodyak bandının dışına
+  // çizilir; böylece iç çarkın geometrisi hiç bozulmaz.
+  if(CIFT!=="kapali"){
+    let dis=null, disAcilar=[];
+    if(CIFT==="transit" && TRANSIT && TRANSIT.cisimler){
+      dis=TRANSIT.cisimler; disAcilar=TRANSIT.acilar||[];
+    }else if(CIFT==="sr"){
+      const sr=HALKA_SETI.find(h=>/Solar/.test(h.ad));
+      if(sr&&sr.v2&&sr.v2.kutleler)
+        dis=sr.v2.kutleler.map(m=>({gezegen:m.gezegen,lon:m.lon,konum:m.konum,retro:m.retro}));
+    }
+    if(dis&&dis.length){
+      const R_DIS2=R_DIS+30, R_DIS1=R_DIS+8;
+      g+=`<circle cx="200" cy="200" r="${R_DIS2}" fill="none" stroke="rgba(20,17,15,.3)" stroke-width="1"/>`;
+      g+=`<circle cx="200" cy="200" r="${R_DIS1}" fill="none" stroke="rgba(20,17,15,.18)" stroke-width="1"/>`;
+      // dış–iç açı çizgileri (yalnız transit kipinde hesaplanmış olanlar)
+      disAcilar.forEach(a=>{
+        const [x1,y1]=xy(a.d_lon,R_ORTA+GENLIK+2),[x2,y2]=xy(a.n_lon,R_ORTA+GENLIK+2);
+        const renk=(a.aci==="Kare"||a.aci==="Karşıt")?"#E0301E":
+                   (a.aci==="Kavuşum"?"#14110F":"#1E9E8A");
+        g+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${renk}" stroke-width="0.9" stroke-dasharray="2 4" opacity=".5"/>`;
+      });
+      const ds=[...dis].sort((a,b)=>a.lon-b.lon);
+      let dson=-99,dkat=0; const DK=[(R_DIS1+R_DIS2)/2, R_DIS2-6];
+      ds.forEach(m=>{
+        dkat=(m.lon-dson<11)?(dkat+1)%2:0; dson=m.lon;
+        const [x,y]=xy(m.lon,DK[dkat]);
+        const [tx,ty]=xy(m.lon,R_DIS+1);
+        g+=`<line x1="${tx.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(20,17,15,.25)" stroke-width="0.8"/>`;
+        g+=`<g class="dis" data-ad="${esc(m.gezegen)}" data-lon="${m.lon}" style="cursor:pointer">
+          <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="transparent"/>
+          <text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="10" fill="${m.retro?'#E0301E':'#1B4FA0'}" text-anchor="middle" dominant-baseline="central">${GLIF[m.gezegen]||"·"}</text></g>`;
+      });
+    }
+  }
+
+  // Köşeler: ASC solda, MC yukarıda — okuyanın yönünü bulması için etiketli
+  if(v2.ev_uclari && v2.ev_uclari.length===12){
+    const kose=[[v2.ev_uclari[0],"ASC"],[v2.ev_uclari[3],"IC"],
+                [v2.ev_uclari[6],"DSC"],[v2.ev_uclari[9],"MC"]];
+    kose.forEach(([lon,ad])=>{
+      const [x1,y1]=xy(lon,R_ORTA+GENLIK+6),[x2,y2]=xy(lon,R_DIS);
+      g+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#14110F" stroke-width="1.8" opacity=".8"/>`;
+      const [tx,ty]=xy(lon,R_DIS+9);
+      g+=`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="8.5" fill="#14110F" text-anchor="middle" dominant-baseline="central" font-family="JetBrains Mono,monospace" font-weight="bold">${ad}</text>`;
+    });
+  }
+
+  // KD / AD / Berzah
+  const kd=v2.KD.lon, ad=v2.AD.lon, b=v2.berzah;
+  const rk=HALKA_KATMAN.alan?yaricap(P[Math.round(kd)%360]):R_ORTA;
+  const ra=HALKA_KATMAN.alan?yaricap(P[Math.round(ad)%360]):R_ORTA;
+  const [kx,ky]=xy(kd,rk),[ax,ay]=xy(ad,ra);
+  g+=`<line x1="${kx.toFixed(1)}" y1="${ky.toFixed(1)}" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="rgba(20,17,15,.45)" stroke-width="1" stroke-dasharray="6 5"/>`;
+  g+=`<circle cx="${kx.toFixed(1)}" cy="${ky.toFixed(1)}" r="9" fill="#14110F"/>`;
+  g+=`<circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="9" fill="#FFFFFF" stroke="#14110F" stroke-width="1.6"/>`;
+  g+=`<circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="3.4" fill="none" stroke="#14110F" stroke-width="1.6"/>`;
+  if(b){
+    const rb=HALKA_KATMAN.alan?yaricap(P[Math.round(b.lon)%360]):R_ORTA;
+    const [bx,by]=xy(b.lon,rb);
+    g+=`<rect x="${(bx-6.5).toFixed(1)}" y="${(by-6.5).toFixed(1)}" width="13" height="13" fill="#F2B705" stroke="#14110F" stroke-width="1.4" transform="rotate(45 ${bx.toFixed(1)} ${by.toFixed(1)})"/>`;
+  }
+  const pay=(CIFT!=="kapali")?46:14;
+  return `<svg class="halka" viewBox="${-pay} ${-pay} ${400+2*pay} ${400+2*pay}" role="img" aria-label="Φ alan halkası — Yükselen solda">${g}</svg>`;
+}
+
+/* Açı ızgarası — profesyonel astroloji yazılımlarının üçgen matrisi.
+   Satır/sütun kesişiminde iki cismin açısı ve orbu görünür. */
+/* Unsur / nitelik / yarımküre dengesi — her profesyonel haritada bulunur.
+   Klasik yöntem cisimleri sayar; burada KÜTLE ile ağırlıklandırılıyor, çünkü
+   bu modelde her cismin ağırlığı farklı. Ham sayım da parantezde verilir. */
+function dagilim(v2){
+  const K=(v2.kutleler||[]); if(!K.length)return "";
+  const UNSUR=["Ateş","Toprak","Hava","Su"], NITELIK=["Öncü","Sabit","Değişken"];
+  const UR=["#E0301E","#1E9E8A","#F2B705","#1B4FA0"];
+  const u=[0,0,0,0], us=[0,0,0,0], n=[0,0,0], ns=[0,0,0];
+  let dogu=0, bati=0, kuzey=0, guney=0;
+  const asc=(v2.asc!=null?v2.asc:0);
+  K.forEach(m=>{
+    const b=Math.floor(((m.lon%360)+360)%360/30);
+    const w=Math.abs(m.m);
+    u[b%4]+=w; us[b%4]++; n[b%3]+=w; ns[b%3]++;
+    const ev=(function(){ if(!v2.ev_uclari)return null;
+      for(let i=0;i<12;i++){const a=v2.ev_uclari[i],c=v2.ev_uclari[(i+1)%12];
+        if(((m.lon-a)%360+360)%360 < ((c-a)%360+360)%360) return i+1;} return null;})();
+    if(ev){ (ev>=1&&ev<=6?kuzey:guney); if(ev>=1&&ev<=6)kuzey+=w; else guney+=w;
+            if(ev>=10||ev<=3)dogu+=w; else bati+=w; }
+  });
+  const cubuk=(etiketler,degerler,sayilar,renkler)=>{
+    const top=degerler.reduce((a,b)=>a+b,0)||1;
+    return `<div class="dag-grup">${etiketler.map((e,i)=>`
+      <div class="dag-satir">
+        <span class="dag-ad">${e}</span>
+        <span class="dag-yol"><span class="dag-dolu" style="width:${(degerler[i]/top*100).toFixed(0)}%;background:${renkler?renkler[i]:"var(--murekkep)"}"></span></span>
+        <span class="dag-say">%${(degerler[i]/top*100).toFixed(0)}${sayilar?` (${sayilar[i]})`:""}</span>
+      </div>`).join("")}</div>`;
+  };
+  const yk=kuzey+guney||1, db=dogu+bati||1;
+  return `<div class="dagilim">
+    <div><h4>Unsur</h4>${cubuk(UNSUR,u,us,UR)}</div>
+    <div><h4>Nitelik</h4>${cubuk(NITELIK,n,ns)}</div>
+    <div><h4>Yarımküre</h4>${cubuk(["İç (1-6. ev)","Dış (7-12. ev)"],[kuzey,guney])}
+      ${cubuk(["Doğu (kendi)","Batı (öteki)"],[dogu,bati])}</div>
+  </div>
+  <p class="usul">Kütleyle ağırlıklandırılmış; parantezdeki sayı ham cisim
+  sayısıdır. İç yarımküre kişisel alan, dış yarımküre başkalarıyla kurulan
+  hayattır; doğu kendi başlattığı, batı karşılık verdiği yandır.</p>`;
+}
+
+function aciIzgarasi(v2){
+  const K=(v2.kutleler||[]);
+  if(!K.length)return "<p>Veri yok.</p>";
+  let h='<table class="cizelge izgara-aci"><thead><tr><th></th>';
+  K.forEach(m=>h+=`<th title="${esc(m.gezegen)}">${GLIF[m.gezegen]||"·"}</th>`);
+  h+="</tr></thead><tbody>";
+  K.forEach((a,i)=>{
+    h+=`<tr><th title="${esc(a.gezegen)}">${GLIF[a.gezegen]||"·"} ${esc(a.gezegen)}</th>`;
+    K.forEach((b,j)=>{
+      if(j>=i){h+='<td class="bos"></td>';return;}
+      let d=Math.abs(a.lon-b.lon)%360; if(d>180)d=360-d;
+      let hu="";
+      for(const [ang,gl,orb] of HALKA_ACILAR){
+        const o=Math.abs(d-ang);
+        if(o<=orb){
+          const sert=(ang===90||ang===180);
+          hu=`<span class="ac ${sert?"sert":ang===0?"kav":"akis"}" title="${gl} ${o.toFixed(2)}°">${gl}<i>${o.toFixed(1)}</i></span>`;
+          break;
+        }
+      }
+      h+=`<td class="sayi">${hu}</td>`;
+    });
+    h+="</tr>";
+  });
+  return h+"</tbody></table>";
+}
+
+function halkaYenile(){
+  const kap=document.getElementById("halkaCizim");
+  if(!kap)return;
+  kap.innerHTML=halkaCiz();
+  const ti=document.getElementById("tamIc");
+  if(ti)ti.innerHTML=halkaCiz();      // tam ekran açıksa o da tazelenir
+  kap.querySelectorAll(".nkt").forEach(el=>{
+    const gos=(tikla)=>{
+      const n=(HALKA_VERI.noktalar||[]).find(x=>x.kod===el.dataset.kod);
+      if(!n)return;
+      const ac=(HALKA_VERI.nokta_acilari||[]).filter(a=>a.kod===n.kod).slice(0,3);
+      document.getElementById("halkaBilgi").innerHTML=
+        `<b>${n.glif} ${esc(noktaAdi(n.ad))}</b> ${esc(n.konum)}${n.ev?" · "+n.ev+". ev":""}<br>`+
+        `<span class="ince">${ac.length?ac.map(a=>a.glif+" "+esc(a.hedef)+" ("+a.orb+"°)").join(" · ")
+          :"gezegenlerle yakın bağ yok"}</span>`;
+      // Tıklamada noktanın açıları çarkta da vurgulanır — gezegenlerde
+      // olan davranışın aynısı; önceden yalnız metin görünüyordu.
+      if(tikla===true){
+        VURGU=(VURGU===n.kod)?null:n.kod;
+        halkaYenile();
+      }
+    };
+    el.addEventListener("mouseenter",()=>{ if(!VURGU) gos(false); });
+    el.addEventListener("click",()=>gos(true));
+  });
+  kap.querySelectorAll(".gez").forEach(el=>{
+    const bilgi=()=>{
+      const m=HALKA_VERI.kutleler.find(x=>x.gezegen===el.dataset.ad);
+      if(!m)return;
+      const bl=m.bilesenler||{};
+      // bu gezegenin gezegenlerle açıları — çarkta ayrıca vurgulanır
+      const ac=[];
+      (HALKA_VERI.kutleler||[]).forEach(o=>{
+        if(o.gezegen===m.gezegen)return;
+        let dd=Math.abs(m.lon-o.lon)%360; if(dd>180)dd=360-dd;
+        for(const [ang,gl,orb] of HALKA_ACILAR){
+          const oo=Math.abs(dd-ang);
+          if(oo<=orb){ac.push(`${gl} ${o.gezegen} (${oo.toFixed(1)}°)`);break;}
+        }
+      });
+      (HALKA_VERI.nokta_acilari||[]).filter(a=>a.hedef===m.gezegen)
+        .forEach(a=>ac.push(`${a.glif} ${a.nokta} (${a.orb}°)`));
+      document.getElementById("halkaBilgi").innerHTML=
+        `<b>${esc(m.gezegen)}</b> ${esc(m.konum)} · kütle ${m.m>0?"+":""}${m.m}`+
+        `${m.retro?' <span style="color:var(--kirmizi)">℞ geri hareket</span>':""}<br>`+
+        `<span class="ince">asalet ${bl["asalet"]} · hız ${bl["hız"]} · açısal ${bl["açısal"]} · görünür ${bl["görünür"]} · dekl ${bl["dekl"]}</span>`+
+        (ac.length?`<br><span class="ince">açılar: ${esc(ac.join("  ·  "))}</span>`:"");
+      // seçili gezegenin açı çizgilerini öne çıkar
+      VURGU=(VURGU===m.gezegen)?null:m.gezegen;
+      halkaYenile();
+      const y=document.querySelector(`.gez[data-ad="${CSS.escape(m.gezegen)}"]`);
+      if(y)y.classList.add("secili");
+    };
+    el.addEventListener("mouseenter",()=>{ if(!VURGU) bilgi(); });
+    el.addEventListener("click",bilgi);
+  });
+}
+
+function halka(v2){
+  HALKA_VERI=v2;
+  const anahtarlar=[["evler","Evler"],["noktalar","Hesaplanan noktalar"],
+                    ["dereceler","Dereceler"],["deklinasyon","Deklinasyon"],
+                    ["alan","Φ alanı"],["acilar","Açılar"],
+                    ["kapilar","64 kapı"],["mundan","Açısallık"]];
+  const haritaSecici = HALKA_SETI.length>1
+    ? `<div class="halka-harita">
+         <span class="et">Harita</span>
+         ${HALKA_SETI.map((h,i)=>`<button type="button" class="harita ${i===HALKA_SECIM?"acik":""}" data-h="${i}">${esc(h.ad)}</button>`).join("")}
+       </div>` : "";
+  return `${haritaSecici}
+    <div class="halka-harita">
+      <span class="et">Çift çark</span>
+      <button type="button" class="ccark ${CIFT==="kapali"?"acik":""}" data-c="kapali">Kapalı</button>
+      <button type="button" class="ccark ${CIFT==="transit"?"acik":""}" data-c="transit">Bugünkü gökyüzü</button>
+      <button type="button" class="ccark ${CIFT==="sr"?"acik":""}" data-c="sr">Solar Return</button>
+      <button type="button" class="ccark" id="tamEkran" title="Büyüt">⤢ Büyüt</button>
+    </div>
+    <div class="halka-arac">${anahtarlar.map(([k,ad])=>
+      `<button type="button" class="katman ${HALKA_KATMAN[k]?"acik":""}" data-k="${k}">${ad}</button>`).join("")}
+    </div>
+    <div id="halkaCizim"></div>
+    <details class="ek" style="margin-top:16px;border-top:none;padding-top:0">
+      <summary>Denge dağılımı</summary>
+      ${dagilim(v2)}
+    </details>
+    <details class="ek" style="margin-top:0;border-top:none;padding-top:0">
+      <summary>Açı ızgarası</summary>
+      <div class="sarma" style="margin-top:14px">${aciIzgarasi(v2)}</div>
+    </details>
+    <details class="ek" style="margin-top:0;border-top:none;padding-top:0">
+      <summary>Konum tablosu</summary>
+      <div class="sarma" style="margin-top:14px">
+        <table class="cizelge"><thead><tr><th>Cisim</th><th>Konum</th><th>Ev</th><th>Kütle</th></tr></thead>
+        <tbody>${(v2.kutleler||[]).map(m=>`<tr><td>${GLIF[m.gezegen]||""} ${esc(m.gezegen)}${m.retro?" ℞":""}</td><td class="sayi">${esc(m.konum)}</td><td class="sayi">${v2.ev_uclari?(function(){let e=null;for(let i=0;i<12;i++){const a=v2.ev_uclari[i],b=v2.ev_uclari[(i+1)%12];if(((m.lon-a)%360+360)%360 < ((b-a)%360+360)%360){e=i+1;break;}}return e||"—";})():"—"}</td><td class="sayi">${m.m>0?"+":""}${m.m}</td></tr>`).join("")}
+        ${(v2.noktalar||[]).map(n=>`<tr><td>${n.glif} ${esc(n.ad)}</td><td class="sayi">${esc(n.konum||"")}</td><td class="sayi">${n.ev||"—"}</td><td class="sayi">—</td></tr>`).join("")}
+        </tbody></table>
+      </div>
+    </details>
+    <button type="button" class="indir" id="svgIndir" style="margin-top:14px">Çarkı SVG indir</button>
+    <div class="halka-bilgi" id="halkaBilgi">Bir gezegene ya da sarı noktaya dokunun — ayrıntısı burada görünür.</div>
+    <div class="efsane">
+      <span><i class="nis" style="background:#14110F;border-radius:50%"></i>${ROL==="misafir"?"Asıl sebep":"Kara Delik — sebep"}</span>
+      <span><i class="nis" style="background:#fff;border-radius:50%;box-shadow:inset 0 0 0 1.5px #14110F,inset 0 0 0 3px #fff,inset 0 0 0 4.5px #14110F"></i>${ROL==="misafir"?"Dile gelen yan":"Ak Delik — şikâyet"}</span>
+      <span><i class="nis" style="background:#F2B705;transform:rotate(45deg)"></i>${ROL==="misafir"?"Karar eşiği":"Berzah — karar"}</span>
+      <span><i class="nis" style="background:#fff;border-radius:50%;box-shadow:inset 0 0 0 1.4px #14110F"></i>Çekici kütle</span>
+      <span><i class="nis" style="background:#fff;border-radius:50%;box-shadow:inset 0 0 0 1.4px #E0301E"></i>İtici (retro)</span>
+      <span><i class="nis" style="background:#F2B705;border-radius:50%"></i>${ROL==="misafir"?"Özel nokta":"Hesaplanan nokta"}</span>
+      <span><i class="nis" style="background:#1B4FA0;border-radius:50%"></i>Paralel bağ</span>
+      <span><i class="nis" style="background:#fff;border-radius:50%;box-shadow:inset 0 0 0 2px #8B5CF6"></i>${ROL==="misafir"?"Sınır dışı":"Hudûd dışı"}</span>
+    </div>`;
+}
+
+/* Tam ekran: çark mobilde küçük kalıyordu ve katman düğmeleri sayfayı
+   aşağı itiyordu. Büyütülünce çark ekranı kaplar, katmanlar üstte kalır. */
+function tamEkranAc(){
+  const eski=document.getElementById("tamPerde"); if(eski)eski.remove();
+  document.body.insertAdjacentHTML("beforeend",
+    `<div class="tam-perde" id="tamPerde">
+       <button type="button" class="kapat" id="tamKapat" aria-label="Kapat">×</button>
+       <div class="tam-ic" id="tamIc"></div>
+     </div>`);
+  const ic=document.getElementById("tamIc");
+  ic.innerHTML=halkaCiz();
+  document.body.style.overflow="hidden"; TAMEKRAN=true;
+  document.getElementById("tamKapat").onclick=tamEkranKapat;
+  document.getElementById("tamPerde").onclick=e=>{
+    if(e.target.id==="tamPerde")tamEkranKapat();};
+}
+function tamEkranKapat(){
+  const p=document.getElementById("tamPerde"); if(p)p.remove();
+  document.body.style.overflow=""; TAMEKRAN=false;
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&TAMEKRAN)tamEkranKapat();});
+
+function svgIndir(){
+  const svg=document.querySelector("#halkaCizim svg");
+  if(!svg)return;
+  const kopya=svg.cloneNode(true);
+  kopya.setAttribute("xmlns","http://www.w3.org/2000/svg");
+  kopya.setAttribute("width","1000"); kopya.setAttribute("height","1000");
+  // arka planı gömelim ki tek başına açıldığında doğru görünsün
+  const zemin=document.createElementNS("http://www.w3.org/2000/svg","rect");
+  zemin.setAttribute("width","400"); zemin.setAttribute("height","400");
+  zemin.setAttribute("fill","#FFFFFF");
+  kopya.insertBefore(zemin, kopya.firstChild);
+  const metin='<?xml version="1.0" encoding="UTF-8"?>\n'+kopya.outerHTML;
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([metin],{type:"image/svg+xml"}));
+  const ad=(HALKA_SETI[HALKA_SECIM]||{}).ad||"harita";
+  a.download="zic-"+ad.replace(/\s+/g,"-").toLowerCase()+".svg";
+  a.click(); URL.revokeObjectURL(a.href);
+}
+
+function halkaBagla(){
+  const si=$("svgIndir"); if(si)si.onclick=svgIndir;
+  document.querySelectorAll(".halka-harita .ccark[data-c]").forEach(b=>b.onclick=()=>{
+    CIFT=b.dataset.c;
+    document.querySelectorAll(".halka-harita .ccark[data-c]").forEach(x=>
+      x.classList.toggle("acik",x.dataset.c===CIFT));
+    halkaYenile();
+    const bi=document.getElementById("halkaBilgi");
+    if(bi&&CIFT==="transit"&&TRANSIT)bi.innerHTML=
+      `<b>Bugünkü gökyüzü</b> <span class="ince">${esc(TRANSIT.an||"")} · dış halkadaki mavi gliflere dokunun</span>`;
+  });
+  const te=document.getElementById("tamEkran");
+  if(te)te.onclick=tamEkranAc;
+  document.querySelectorAll(".halka-arac .katman").forEach(b=>b.onclick=()=>{
+    HALKA_KATMAN[b.dataset.k]=!HALKA_KATMAN[b.dataset.k];
+    b.classList.toggle("acik",HALKA_KATMAN[b.dataset.k]);
+    halkaYenile();
+  });
+  // NOT: yalnız data-h taşıyanlar harita seçicidir. Çift çark düğmeleri
+  // de aynı şeride konduğu için sınıfa göre bağlamak HALKA_SETI[NaN]
+  // hatası üretiyordu.
+  document.querySelectorAll(".halka-harita .harita[data-h]").forEach(b=>b.onclick=()=>{
+    HALKA_SECIM=+b.dataset.h;
+    HALKA_VERI=HALKA_SETI[HALKA_SECIM].v2;
+    document.querySelectorAll(".halka-harita .harita[data-h]").forEach(x=>
+      x.classList.toggle("acik",+x.dataset.h===HALKA_SECIM));
+    const n=HALKA_SETI[HALKA_SECIM];
+    const bilgi=document.getElementById("halkaBilgi");
+    if(bilgi)bilgi.innerHTML=`<b>${esc(n.ad)}</b>`+(n.not?` <span class="ince">${esc(n.not)}</span>`:"")+
+      `<br><span class="ince">Kara Delik ${esc(n.v2.KD.konum)} · Berzah ${esc((n.v2.berzah||{}).konum||"—")}</span>`;
+    halkaYenile();
+  });
+  halkaYenile();
+}
+
+/* ============ yardımcılar ============ */
+const kv=(k,v)=>`<div class="kv"><span>${esc(k)}</span><b>${esc(v)}</b></div>`;
+function kart(baslik,satirlar,metin,usul){
+  return `<div class="kart"><h3>${esc(baslik)}</h3>${satirlar||""}
+    ${metin?`<p>${esc(metin)}</p>`:""}${usul?`<div class="usul">${esc(usul)}</div>`:""}</div>`;
+}
+function tablo(basliklar,satirlar){
+  return `<div class="sarma"><table class="cizelge"><thead><tr>${
+    basliklar.map(b=>`<th>${esc(b)}</th>`).join("")}</tr></thead><tbody>${
+    satirlar.map(r=>`<tr>${r.map((c,i)=>`<td class="${i?"sayi":""}">${c}</td>`).join("")}</tr>`).join("")
+  }</tbody></table></div>`;
+}
+const IMLER=[["im-daire","var(--kirmizi)"],["im-kare","var(--mavi)"],["im-ceyrek","var(--sari)"],
+             ["im-daire","var(--turkuaz)"],["im-kare","var(--murekkep)"]];
+function blok(no,baslik,ic,bolumId){
+  // JS'te (-1)%5 = -1 olduğu için no<2 iken IMLER[-1] undefined dönüyordu ve
+  // destructuring "undefined is not iterable" ile patlıyordu. Modülo sarmalandı.
+  const [sekil,renk]=IMLER[((no-2)%IMLER.length+IMLER.length)%IMLER.length];
+  const dugme=bolumId
+    ? `<button class="ai-dugme" type="button" data-bolum="${esc(bolumId)}" data-baslik="${esc(baslik)}"
+        title="Bu bölümü danışmana yorumlat" aria-label="${esc(baslik)} bölümünü AI ile yorumlat">
+        <i></i><span class="uzun">AI analizi</span><span class="kisa">AI</span></button>`
+    : "";
+  return `<section class="blok"><div class="blok-bas">
+    <i class="im ${sekil}" style="background:${renk}"></i>
+    <span class="no">${String(no).padStart(2,"0")}</span><h2>${esc(baslik)}</h2>
+    ${dugme}</div>${ic}</section>`;
+}
+
+/* ============ MODAL — bölüme özel AI analizi ============ */
+let MODAL_ACIK=false;
+function modalKapat(){
+  const perde=document.getElementById("perde");
+  if(perde)perde.remove();
+  MODAL_ACIK=false;
+  document.body.style.overflow="";
+}
+function modalAc(baslik){
+  modalKapat();
+  document.body.style.overflow="hidden"; MODAL_ACIK=true;
+  document.body.insertAdjacentHTML("beforeend",`
+    <div class="perde" id="perde">
+      <div class="modal" role="dialog" aria-modal="true" aria-label="${esc(baslik)} analizi">
+        <div class="modal-bas">
+          <i></i>
+          <div class="yaz"><div class="et">Bölüm analizi</div><h3>${esc(baslik)}</h3></div>
+          <button class="kapat" id="modalKapat" aria-label="Kapat">×</button>
+        </div>
+        <div class="modal-govde" id="modalGovde">
+          <span class="dusunuyor"><span class="yaziyor"><i></i><i></i><i></i></span>
+          <span id="mDusun">Düşünüyorum…</span> <span class="sure" id="mSure">0 sn</span></span>
+        </div>
+        <div class="modal-alt">
+          <span class="bilgi" id="modalBilgi">danışman çalışıyor</span>
+          <button type="button" id="modalKopya">Kopyala</button>
+        </div>
+      </div>
+    </div>`);
+  document.getElementById("modalKapat").onclick=modalKapat;
+  document.getElementById("perde").onclick=e=>{if(e.target.id==="perde")modalKapat();};
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&MODAL_ACIK)modalKapat();});
+
+async function bolumAnalizi(bolumId,baslik){
+  if(!SON_ANALIZ){alert("Önce analizi çalıştırın.");return;}
+  modalAc(baslik);
+  const t0=Date.now(); let adim=0;
+  const sayac=setInterval(()=>{
+    const d=$("mDusun"), su=$("mSure");
+    if(!d){clearInterval(sayac);return;}
+    const sn=Math.round((Date.now()-t0)/1000);
+    if(sn>0&&sn%4===0)adim=(adim+1)%DUSUNME.length;
+    d.textContent=DUSUNME[adim]+"…"; su.textContent=sn+" sn";
+  },1000);
+  try{
+    const r=await fetch("/api/v1/chat-bolum",{method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(OTURUM
+        ?{bolum:bolumId,oturum:OTURUM,model:seciliModel()}
+        :{bolum:bolumId,analiz:SON_ANALIZ,mod:SON_MOD,model:seciliModel()})});
+    const d=await r.json();
+    clearInterval(sayac);
+    if(!$("modalGovde"))return;
+    if(!r.ok)throw new Error(d.detail||("Sunucu "+r.status));
+    $("modalGovde").innerHTML=md(d.yanit);
+    $("modalBilgi").textContent=(seciliModel()||"varsayılan model")+" · "+
+      Math.round((Date.now()-t0)/1000)+" sn";
+    $("modalKopya").onclick=()=>{
+      navigator.clipboard.writeText(d.yanit).then(()=>{
+        $("modalKopya").textContent="Kopyalandı";
+        setTimeout(()=>{const k=$("modalKopya"); if(k)k.textContent="Kopyala";},1600);
+      });
+    };
+  }catch(err){
+    clearInterval(sayac);
+    if(!$("modalGovde"))return;
+    $("modalGovde").innerHTML="<p style=\"color:var(--kirmizi)\">Analiz alınamadı: "+
+      esc(err.message)+"</p><p>Daha hızlı bir model seçmeyi deneyin veya "+
+      "<code>/api/v1/ai-health</code> adresinden bağlantıyı kontrol edin.</p>";
+    $("modalBilgi").textContent="hata";
+  }
+}
+/* Bölüm şeridi: mobilde 11 bölüm arasında tek dokunuşla geçiş. */
+function gezinmeKur(){
+  const eski=document.getElementById("gezinme"); if(eski)eski.remove();
+  const bloklar=[...document.querySelectorAll("#sonuc .blok")];
+  if(bloklar.length<3)return;
+  const ogeler=bloklar.map((bl,i)=>{
+    const kimlik="bolum-"+i; bl.id=kimlik;
+    const h2=bl.querySelector(".blok-bas h2");
+    const no=bl.querySelector(".blok-bas .no");
+    const ad=(h2?h2.textContent:"Bölüm").split("·")[0].trim();
+    return `<a href="#${kimlik}" data-i="${i}">${no?no.textContent+" ":""}${esc(ad)}</a>`;
+  }).join("");
+  $("sonuc").insertAdjacentHTML("afterbegin",
+    `<nav class="gezinme" id="gezinme" aria-label="Bölümler"><div class="gezinme-ic">${ogeler}</div></nav>`);
+  const baglar=[...document.querySelectorAll("#gezinme a")];
+  baglar.forEach(a=>a.addEventListener("click",e=>{
+    e.preventDefault();
+    const h=document.getElementById(a.getAttribute("href").slice(1));
+    if(h)h.scrollIntoView({behavior:"smooth",block:"start"});
+  }));
+  // görünen bölümü şeritte işaretle ve şeridi ona kaydır
+  if(window.IntersectionObserver){
+    const go=new IntersectionObserver(girisler=>{
+      girisler.forEach(g=>{
+        if(!g.isIntersecting)return;
+        const i=bloklar.indexOf(g.target); if(i<0)return;
+        baglar.forEach(a=>a.classList.toggle("etkin",+a.dataset.i===i));
+        const et=baglar[i];
+        if(et)et.parentElement.scrollTo({left:et.offsetLeft-60,behavior:"smooth"});
+      });
+    },{rootMargin:"-56px 0px -70% 0px",threshold:0});
+    bloklar.forEach(bl=>go.observe(bl));
+  }
+}
+
+function yukariKur(){
+  if(document.getElementById("yukariBtn"))return;
+  document.body.insertAdjacentHTML("beforeend",
+    `<button class="yukari" id="yukariBtn" type="button" aria-label="Başa dön">↑</button>`);
+  const b=document.getElementById("yukariBtn");
+  b.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+  window.addEventListener("scroll",()=>b.classList.toggle("gorunur",window.scrollY>700),
+                          {passive:true});
+}
+
+async function dinamikTara(){
+  const btn=$("dinBtn"), kutu=$("dinSonuc");
+  if(!btn||!SON_ANALIZ)return;
+  btn.disabled=true; const eski=btn.textContent; btn.textContent="Taranıyor…";
+  kutu.innerHTML=`<div class="dusunuyor" style="margin-top:14px">
+    <span class="yaziyor"><i></i><i></i><i></i></span> Alan zaman içinde yeniden hesaplanıyor…</div>`;
+  try{
+    const g=girdiTopla(); g.yil=parseInt($("dinYil").value)||24;
+    const r=await fetch("/api/v1/dinamik",{method:"POST",
+      headers:{"Content-Type":"application/json"},body:JSON.stringify(g)});
+    const d=await r.json();
+    if(!r.ok)throw new Error(d.detail||("Sunucu "+r.status));
+    const y=d.yuruyen_berzah;
+    SON_ANALIZ.yuruyen_berzah=y;      // AI bağlamına da girsin
+    if(y.hata)throw new Error(y.hata);
+    const cat=(y.catallanmalar||[]);
+    kutu.innerHTML=`<div class="kartlar" style="margin-top:18px">
+      ${kart("Yörünge",kv("Aralık",y.baslangic+" → "+y.bitis)+
+        kv("Natal Berzah",y.natal_berzah||"—")+
+        kv("Ortalama hız",y.ortalama_hiz_derece_ay+" °/ay · "+y.hiz_dilimi)+
+        kv("Gezilen burçlar",(y.gezilen_burclar||[]).join(", "))+
+        kv("Gezilen evler",(y.gezilen_evler||[]).join(", "))+
+        kv("Natalden azami sapma",(y.natalden_azami_sapma??"—")+"°"),y.okuma)}
+      ${kart("Çatallanmalar",cat.length?cat.map(c=>
+          kv(c.tarih,c.tur.split("—")[0].trim()+" · "+c.konum)).join("")
+        :"<p>Bu ufukta çatallanma yok — seçenek sayısı sabit kalıyor.</p>",
+        cat.length?"Açılma: yeni bir seçenek belirdi. Kapanma: bir seçenek ortadan kalktı; artık tek yol var.":null)}
+      ${kart("Eşik yörüngesi",(y.yorunge||[]).slice(0,8).map(p=>
+        kv(p.tarih,p.konum+" · "+p.ev+". ev")).join(""),null,y.yontem)}
+    </div>`;
+  }catch(err){
+    kutu.innerHTML=`<p class="ipucu" style="color:var(--kirmizi)">Tarama başarısız: ${esc(err.message)}</p>`;
+  }finally{btn.disabled=false;btn.textContent=eski;}
+}
+
+function aiDugmeleriBagla(){
+  document.querySelectorAll("#sonuc .ai-dugme").forEach(b=>
+    b.onclick=()=>bolumAnalizi(b.dataset.bolum,b.dataset.baslik));
+}
+
+/* ============ 12 — AI DANIŞMAN ============ */
+// Öneri metinleri danışan diliyle: modele terim sorulursa terimle cevap
+// verir. Sorular sade tutulunca yanıt da sade geliyor.
+const ONERILER=["Hayatımda tekrar eden asıl döngü ne?",
+  "Şu an neyin arasında sıkışmış durumdayım?",
+  "İş hayatımda neyi değiştirmeliyim?",
+  "İlişkilerimde tekrar eden hatam ne?",
+  "Önümüzdeki aylarda ne zaman harekete geçmeliyim?",
+  "Bu hafta yapabileceğim somut bir şey söyle"];
+
+function sohbetBlogu(no){
+  const oneriHtml=ONERILER.map(o=>`<button class="oneri" type="button">${esc(o)}</button>`).join("");
+  const govde=`
+    <div class="sohbet">
+      <div class="sohbet-ust">
+        <span class="et">Danışman modeli</span>
+        <select id="modelSec"><option value="">yükleniyor…</option></select>
+        <input id="modelElle" placeholder="veya model adını yazın" style="display:none">
+      </div>
+      <div class="sohbet-akis" id="akis">
+        <div class="balon o">
+          <div class="kim"><i style="background:var(--turkuaz)"></i>Danışman</div>
+          <div class="govde">Analiz tamamlandı; haritanın tamamı önümde. Ne sormak istersin? Kararsız kaldığın somut bir durumu anlatırsan daha işe yarar bir cevap verebilirim.</div>
+        </div>
+      </div>
+      <div class="oneriler" id="oneriler">${oneriHtml}</div>
+      <div class="sohbet-giris">
+        <input id="soru" placeholder="Sorunuzu yazın…" autocomplete="off">
+        <button id="gonder" type="button">Sor</button>
+      </div>
+    </div>`;
+  return blok(no,"Danışman",govde);
+}
+
+/* Hafif markdown → HTML. ÖNCE kaçışlanır, sonra sınırlı etiket açılır:
+   ham "#", "**", "---" işaretleri ekranda görünmesin diye. */
+function md(t){
+  let x=esc(String(t||"").trim());
+  // NOT: burada \s KULLANILMAZ — \s yeni satırı da yutar ve blokları birleştirir.
+  // Başlık silinmez, işaretlenir: silinseydi "## 1. Eşik" satırı numaralı liste
+  // sanılıp <li> olurdu. Başlıklar kendi bloklarına ayrılır.
+  x=x.replace(/^[ \t]*#{1,6}[ \t]*(.+?)[ \t]*$/gm,"\n\u0001$1\n");
+  x=x.replace(/^[ \t]*(-{3,}|\*{3,}|_{3,})[ \t]*$/gm,"");   // yatay çizgi
+  x=x.replace(/\*\*([^*\n]+)\*\*/g,"<strong>$1</strong>");
+  x=x.replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g,"$1<em>$2</em>");
+  x=x.replace(/`([^`\n]+)`/g,"<strong>$1</strong>");
+  const parcalar=[];
+  x.split(/\n{2,}/).forEach(blok=>{
+    const satir=blok.split("\n").map(l=>l.trim()).filter(Boolean);
+    let tampon=[];
+    const bosalt=()=>{
+      if(!tampon.length)return;
+      if(tampon.every(l=>/^([-•*]|\d+[.)])[ \t]+/.test(l)))
+        parcalar.push("<ul>"+tampon.map(l=>"<li>"+l.replace(/^([-•*]|\d+[.)])[ \t]+/,"")+"</li>").join("")+"</ul>");
+      else parcalar.push("<p>"+tampon.join("<br>")+"</p>");
+      tampon=[];
+    };
+    satir.forEach(l=>{
+      if(l[0]==="\u0001"){ bosalt(); parcalar.push("<p><strong>"+l.slice(1)+"</strong></p>"); }
+      else tampon.push(l);
+    });
+    bosalt();
+  });
+  return parcalar.join("") || "<p></p>";
+}
+
+function balon(kim,metin,hata){
+  const ben=kim==="ben";
+  return `<div class="balon ${ben?"ben":"o"}${hata?" hata":""}">
+    <div class="kim"><i style="background:${ben?"var(--murekkep)":"var(--turkuaz)"}"></i>${ben?"Sen":"Danışman"}</div>
+    <div class="govde">${ben?esc(metin):md(metin)}</div></div>`;
+}
+
+/* Modeller gateway'den çekilir; AI_MODEL ortam değişkenine gerek kalmaz. */
+let MODELLER=[];
+async function modelleriYukle(){
+  const sec=$("modelSec"), elle=$("modelElle");
+  if(!sec)return;
+  try{
+    const r=await fetch("/api/v1/ai-models");
+    const d=await r.json();
+    MODELLER=d.modeller||[];
+    sec.innerHTML="";
+    if(MODELLER.length){
+      MODELLER.forEach(m=>{
+        const o=new Option(m.ad+(m.sahip?"  ·  "+m.sahip:"")+(m.erisilemez?"  (plan kapalı)":""),m.id);
+        if(m.erisilemez)o.disabled=true;
+        sec.add(o);
+      });
+      if(d.varsayilan&&MODELLER.some(m=>m.id===d.varsayilan))sec.value=d.varsayilan;
+      elle.style.display="none";
+    }else{
+      sec.add(new Option("liste alınamadı — elle yazın",""));
+      elle.style.display="block";
+      if(d.varsayilan)elle.value=d.varsayilan;
+    }
+  }catch(e){
+    sec.innerHTML=""; sec.add(new Option("liste alınamadı — elle yazın",""));
+    elle.style.display="block";
+  }
+}
+function seciliModel(){
+  const s=$("modelSec"), e=$("modelElle");
+  const v=(s&&s.value)||"";
+  return v || ((e&&e.value.trim())||null);
+}
+
+const DUSUNME=["Haritayı okuyorum","Berzah'ı tartıyorum","Kütleleri karşılaştırıyorum",
+  "Çatalı açıyorum","Somut adımı arıyorum","Cevabı toparlıyorum"];
+
+async function soruSor(metin){
+  if(!metin||!SON_ANALIZ)return;
+  const akis=$("akis"), gonder=$("gonder"), giris=$("soru");
+  const oner=$("oneriler"); if(oner)oner.style.display="none";
+  akis.insertAdjacentHTML("beforeend",balon("ben",metin));
+  akis.insertAdjacentHTML("beforeend",
+    `<div class="balon o" id="bekle"><div class="kim"><i style="background:var(--turkuaz)"></i>Danışman</div>
+     <div class="govde"><span class="dusunuyor"><span class="yaziyor"><i></i><i></i><i></i></span>
+     <span id="dusunMetin">Düşünüyorum…</span> <span class="sure" id="dusunSure">0 sn</span></span></div></div>`);
+  akis.scrollTop=akis.scrollHeight;
+  giris.value=""; gonder.disabled=true; giris.disabled=true;
+  SOHBET.push({rol:"danisan",metin:metin});
+  const t0=Date.now(); let adim=0;
+  const sayac=setInterval(()=>{
+    const sn=Math.round((Date.now()-t0)/1000);
+    const ms=$("dusunMetin"), ss=$("dusunSure");
+    if(!ms){clearInterval(sayac);return;}
+    if(sn>0&&sn%4===0){adim=(adim+1)%DUSUNME.length;}
+    ms.textContent=DUSUNME[adim]+"…"; ss.textContent=sn+" sn";
+  },1000);
+  try{
+    const r=await fetch("/api/v1/chat",{method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(OTURUM
+        ?{soru:metin,oturum:OTURUM,gecmis:SOHBET.slice(0,-1),model:seciliModel()}
+        :{soru:metin,analiz:SON_ANALIZ,mod:SON_MOD,gecmis:SOHBET.slice(0,-1),model:seciliModel()})});
+    const d=await r.json();
+    clearInterval(sayac);
+    $("bekle").remove();
+    if(!r.ok)throw new Error(d.detail||("Sunucu "+r.status));
+    akis.insertAdjacentHTML("beforeend",balon("o",d.yanit));
+    SOHBET.push({rol:"danisman",metin:d.yanit});
+  }catch(err){
+    clearInterval(sayac);
+    const bek=$("bekle"); if(bek)bek.remove();
+    akis.insertAdjacentHTML("beforeend",
+      balon("o","Danışmana ulaşılamadı: "+err.message+
+        "\n\nGateway ayarlarını /api/v1/ai-health adresinden kontrol edebilirsiniz.",true));
+  }finally{
+    gonder.disabled=false; giris.disabled=false; giris.focus();
+    akis.scrollTop=akis.scrollHeight;
+  }
+}
+
+function sohbetKur(){
+  SOHBET=[]; modelleriYukle();
+  const g=$("gonder"), i=$("soru");
+  if(!g)return;
+  g.onclick=()=>soruSor(i.value.trim());
+  i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();soruSor(i.value.trim());}};
+  document.querySelectorAll("#oneriler .oneri").forEach(btn=>
+    btn.onclick=()=>soruSor(btn.textContent));
+}
+
+/* ============ OTOMATİK KİŞİSELLEŞTİRME ============ */
+/* Hüküm satırları herkes için birebir aynıydı; Çatal cümleleri 12 satırlık
+   burç tablosundan geliyordu. Altı harita ölçüldüğünde sayılar 6/6 benzersiz
+   çıkarken metin 3/6 kalıyordu. Bu katman hesabı DEĞİŞTİRMEZ, yalnız metni
+   haritaya özgü hâle getirir; başarısız olursa şablon metin yerinde kalır. */
+/* Kişiselleştirme artık SUNUCUDA, analizle aynı istekte tamamlanır.
+   v3.1'de arayüz önce şablon metni basıp sonra ayrı bir çağrı yapıyordu;
+   çağrı düşünce ekranda kırmızı ham hata kutusu kalıyordu. O kutu kaldırıldı:
+   yorum gelirse satırlar dolu gelir, gelmezse şablon metin sessizce durur. */
+function kisiselUygula(d){
+  const alanlar=(d && d.kisisel) || {};
+  let n=0;
+  Object.entries(alanlar).forEach(([k,v])=>{
+    if(!v)return;
+    document.querySelectorAll(`[data-kis="${k}"]`).forEach(el=>{el.textContent=v;n++;});
+  });
+  return n;
+}
+
+/* ============ ana çizici ============ */
+let SON_ANALIZ=null, SON_MOD="Kişisel", SOHBET=[];
+
+function cizIliski(d){
+  let H="", no=2;   // v2.8'de kompozitte 3 numarası atlanıyordu; sıra artık kesintisiz
+  if(d.sinastri){
+    const sn=d.sinastri;
+    H+=blok(no++,`Sinastri · ${sn.kisiler.A} ↔ ${sn.kisiler.B}`,`
+      ${kv("Denge",sn.denge.okuma)}
+      ${kv("Destek / sınav",sn.denge.destek+" / "+sn.denge.sinav)}
+      ${kv("Majör açı",sn.denge.major_aci)}
+      <div class="kartlar" style="margin-top:24px">
+        ${kart("Önemli temaslar",sn.onemli_temaslar.map(t=>
+          kv(t.a+" "+t.glif+" "+t.b,t.orb+"°")).join(""),
+          sn.onemli_temaslar.map(t=>t.baslik+": "+t.anlam).join(" · "))}
+        ${kart("Tüm çapraz açılar",sn.capraz_acilar.slice(0,10).map(t=>
+          kv(t.a+" "+t.glif+" "+t.b,t.aci+" "+t.orb+"°")).join(""))}
+        ${Object.entries(sn.ev_bindirmesi).map(([k,v])=>kart(k.replace(/_/g," "),
+          v.filter(x=>x.yogun_ev).concat(v.slice(0,5)).slice(0,6)
+           .map(x=>kv(x.gezegen,x.ev+". ev")).join(""),
+          (v.find(x=>x.yogun_ev)||{}).anlam||null)).join("")}
+      </div>`,"sinastri");
+    const ab=sn.alan_bukmesi;
+    H+=blok(no++,"Alan bükmesi · BERZAH'a özgü ölçü",`<div class="kartlar">${
+      Object.entries(ab).filter(([k,v])=>typeof v==="object"&&v.yorum)
+       .map(([k,v])=>kart(k.replace(/_/g," "),
+         kv("KD yalnız",v.KD_yalniz)+kv("KD birlikte",v.KD_birlikte)+
+         kv("KD kayması",v.KD_kaymasi+"°")+
+         (v.Berzah_kaymasi!=null?kv("Berzah kayması",v.Berzah_kaymasi+"°"):""),
+         v.yorum)).join("")}</div>
+      <p class="ipucu">${esc(ab.yontem)}</p>`,"alanbukmesi");
+  }
+  if(d.kompozit){
+    const k=d.kompozit, kb2=k.berzah_v2, b2=kb2.berzah;
+    H+=blok(no++,`Kompozit · ${k.kisiler.A} & ${k.kisiler.B}`,`
+      ${kv("Kompozit ASC",k.harita.ASC)}${kv("Kompozit MC",k.harita.MC)}
+      ${kv("Ev sistemi",k.harita.ev_sistemi)}
+      ${kv("İlişkinin Kara Deliği",kb2.KD.konum+" · "+kb2.KD.ev+". ev")}
+      ${kv("İlişkinin Ak Deliği",kb2.AD.konum)}
+      ${b2?kv("İlişkinin Berzahı",b2.konum+" · "+b2.tur):""}
+      ${b2?`<p class="soru" style="margin-top:26px">“<span data-kis="catal_soru">${esc(b2.catalin_cumlesi)}</span>”</p>
+        <div class="cift">
+          <div class="yanlis"><div class="ust"><i></i>Yanlış refleks</div><span data-kis="catal_yanlis">${esc(b2.yanlis_refleks)}</span></div>
+          <div class="dogru"><div class="ust"><i></i>Berzah hamlesi</div><span data-kis="catal_dogru">${esc(b2.berzah_hamlesi)}</span></div>
+        </div>`:""}
+      <p class="ipucu">${esc(k.okuma)}</p>
+      <div class="kartlar" style="margin-top:24px">
+        ${kart("Kompozit gezegenler",k.harita.gezegenler.map(g=>
+          kv(g.cisim,g.konum+" · "+g.ev+". ev")).join(""),null,k.uyari)}
+      </div>`,"kompozit");
+  }
+  ["A_berzah","B_berzah"].forEach((anahtar,i)=>{
+    const v=d[anahtar]; if(!v)return;
+    const ad=(d.girdi[anahtar[0]]||{}).ad||anahtar[0];
+    const bb=v.berzah;
+    H+=blok(no++,`${ad} · kendi alanı`,`
+      ${kv("Kara Delik",v.KD.konum+" · "+v.KD.ev+". ev")}
+      ${kv("Ak Delik",v.AD.konum)}
+      ${bb?kv("Berzah",bb.konum+" · "+bb.tur):""}
+      ${bb?kv("Çatalın cümlesi",bb.catalin_cumlesi):""}
+      ${bb?kv("Berzah hamlesi",bb.berzah_hamlesi):""}`, i===0?"kisi_a":"kisi_b");
+  });
+  ILISKI_NO=no;
+  return H;
+}
+let ILISKI_NO=6;
+
+function ciz(d){
+  HALKA_SETI=halkaSeti(d); HALKA_SECIM=0; HUDUD=d.hudud_felek||null;
+  TRANSIT=(d.transit&&!d.transit.hata)?d.transit:null; CIFT="kapali";
+
+  /* MİSAFİR KİPİ — yalnız harita ve danışman.
+     Sunucu zaten hesaplanan modüllerin ham verisini göndermiyor; burada
+     arayüz de yalnız bu iki bölümü çizer. */
+  if(ROL==="misafir"){
+    const v2m=(HALKA_SETI[0]||{}).v2||{};
+    const bz=v2m.berzah||{};
+    const ad=(d.girdi||{}).ad||"";
+    const kat=d.kategoriler||{};
+    let M=`<div class="misafir-bas">
+      <div class="mb-et">Okumanız hazır</div>
+      <h2 class="mb-ad">${esc(ad||"Doğum haritanız")}</h2>
+      <p class="mb-alt">Aşağıda sizin hakkınızda çıkan okumalar var. Her
+        başlığın altındaki düğmeyle o konuyu derinleştirebilir, en altta
+        danışmana dilediğinizi sorabilirsiniz.</p>
+    </div>`;
+
+    if(kat._hata){
+      M+=`<p class="ipucu" style="color:var(--kirmizi)">Okumalar şu an
+        üretilemedi. Danışman bölümünden yine de soru sorabilirsiniz.</p>`;
+    }
+    // Kategori kartları — teknik terim yok, yalnız kişiye dair yorum.
+    let no=1;
+    MIS_KAT.forEach(k=>{
+      const metin=kat[k.kod];
+      if(!metin)return;
+      M+=blok(no++, k.ad, `
+        <div class="mk-govde">${md(metin)}</div>
+        <button type="button" class="derin" data-bolum="${esc(MIS_BOLUM[k.kod]||"hukum")}"
+          data-baslik="${esc(k.ad)}">Bu konuyu derinleştir</button>`);
+    });
+
+    if(HALKA_SETI.length){
+      M+=blok(no++,"Haritanız",`<div class="halka-kap">${halka(HALKA_SETI[0].v2)}</div>`);
+    }
+    M+=sohbetBlogu(no);
+    $("sonuc").innerHTML=M;
+    sohbetKur(); halkaBagla(); gezinmeKur(); yukariKur();
+    document.querySelectorAll("#sonuc .derin").forEach(b=>
+      b.onclick=()=>bolumAnalizi(b.dataset.bolum,b.dataset.baslik));
+    return;
+  }
+
+  const v2=d.berzah_v2, kb=d.kabzbast_v1_m66_74, dn=d.deneme_modulleri,
+        kd_=d.kadim_katman, hd=d.human_design, b=v2.berzah;
+  const kurt=v2.kurtarici&&v2.kurtarici[0];
+  let H="";
+
+  /* Rektifikasyon sonucu — Hüküm'ün hemen üstünde, çünkü tüm ev katmanının
+     ne kadar güvenilir olduğunu bu belirler. */
+  const rk=d.rektifikasyon;
+  if(rk && rk.durum){
+    const enp=Math.max(...(rk.egri||[{puan:1}]).map(x=>x.puan))||1;
+    const cubuk=(rk.egri||[]).map(x=>
+      `<i class="${x.puan>=enp?"en":""}" style="height:${Math.max(4,x.puan/enp*100).toFixed(0)}%" title="${esc(x.saat)} · ${x.puan}"></i>`).join("");
+    H+=`<div class="rekt ${esc(rk.durum)}">
+      <div class="rekt-bas">Doğum saati · ${rk.durum==="kesin"?"olaylardan çözüldü"
+        :rk.durum==="zayif"?"eğilim var, teyit gerekir":"çözülemedi — saat değiştirilmedi"}</div>
+      <div class="rekt-saat">${rk.onerilen_saat
+        ?`<s>${esc(rk.verilen_saat)} →</s>${esc(rk.onerilen_saat)}`
+        :esc(rk.verilen_saat)}</div>
+      <div class="rekt-egri">${cubuk}</div>
+      ${kv("Keskinlik",rk.keskinlik)}${kv("Rastgeleye üstünlük (p)",rk.p_degeri)}
+      ${kv("Açıklanan olay",(rk.kapsanan_olay!=null?rk.kapsanan_olay:"—")+" / "+rk.olay_sayisi)}
+      <p class="ipucu">${esc((rk.karar||{}).kesin||"")}</p>
+      ${(rk.en_iyi_temaslar||[]).length?`<div class="usul">${
+        rk.en_iyi_temaslar.map(t=>esc(t.tarih)+" · "+esc(t.temas||"—")).join("<br>")}</div>`:""}
+    </div>`;
+  }
+
+  H+=blok(2,"Hüküm",`
+    <div class="hsatir"><span class="n">01</span>
+      <span class="rol"><i style="background:var(--sari)"></i>Şikâyet</span>
+      <span class="icerik">Ak Delik <span class="vurgu">${esc(v2.AD.konum)}</span>${v2.AD.ev?` · ${v2.AD.ev}. ev`:""} — <span data-kis="sikayet">danışanın getirdiği cümle buradan çıkar.</span></span></div>
+    <div class="hsatir"><span class="n">02</span>
+      <span class="rol"><i style="background:var(--murekkep)"></i>Sebep</span>
+      <span class="icerik">Kara Delik <span class="vurgu">${esc(v2.KD.konum)}</span>${v2.KD.ev?` · ${v2.KD.ev}. ev`:""} — <span data-kis="sebep">söylemediği şey burada.</span></span></div>
+    ${b?`<div class="hsatir"><span class="n">03</span>
+      <span class="rol"><i style="background:var(--kirmizi)"></i>Karar</span>
+      <span class="icerik">Berzah <span class="vurgu">${esc(b.konum)}</span>${b.ev?` · ${b.ev}. ev`:""} — <span data-kis="karar">${esc(b.tur)}, asimetri ${esc(b.asimetri)}×</span></span></div>`:""}
+    <div class="hsatir"><span class="n">04</span>
+      <span class="rol"><i style="background:var(--turkuaz)"></i>Talimat</span>
+      <span class="icerik">${kurt
+        ?`<span class="vurgu">${esc(kurt.gezegen)}</span> Kara Delik'e ${esc(kurt.aci)}°, altın açıdan ${esc(kurt.sapma)}° sapma — <span data-kis="talimat">${esc(kurt.durum)}.</span>`
+        :`<span data-kis="talimat">Altın açı adayı hesaplanamadı.</span>`}</span></div>`,"hukum");
+
+  H+=blok(3,"Alan halkası · Φ(λ)",`<div class="halka-kap">${halka(v2)}</div>`,"halka");
+
+  if(b){
+    H+=blok(4,`Çatal · ${b.iki_deniz.a} ↔ ${b.iki_deniz.b}`,`
+      <p class="soru">“<span data-kis="catal_soru">${esc(b.catalin_cumlesi)}</span>”</p>
+      ${kv("Çatalın adı",b.catalin_adi)}
+      ${kv("Kapsam",b.kapsam)}
+      ${kv("Saf iki-deniz eşiği",b.saf_esik)}
+      ${kv("Alan sapması",b.alan_sapmasi+"°")}
+      ${kv("En yakın gezegen",b.en_yakin_gezegen+"°")}
+      ${kv("Denge",b.denge_tipi||"—")}
+      ${b.sahne?`<div class="kv"><span>Sahne</span><b data-kis="catal_sahne">${esc(b.sahne)}</b></div>`:""}
+      ${b.tetikleyici?kv("Tetikleyici",b.tetikleyici):""}
+      <div class="cift">
+        <div class="yanlis"><div class="ust"><i></i>Yanlış refleks</div><span data-kis="catal_yanlis">${esc(b.yanlis_refleks)}</span></div>
+        <div class="dogru"><div class="ust"><i></i>Berzah hamlesi</div><span data-kis="catal_dogru">${esc(b.berzah_hamlesi)}</span></div>
+      </div>
+      ${b.guven?`<div class="duzeltici">${esc(b.guven)}</div>`:""}
+      ${(b.duzelticiler||[]).map(x=>`<div class="duzeltici">${esc(x)}</div>`).join("")}`,"catal");
+  }
+
+  const enb=Math.max(...v2.kutleler.map(m=>Math.abs(m.m)));
+  H+=blok(5,"Kütleler",
+    v2.kutleler.map(m=>`<div class="kutle"><span>${GLIF[m.gezegen]||""} ${esc(m.gezegen)}</span>
+      <span class="cubuk-yol"><span class="cubuk ${m.m<0?"eksi":""}" style="width:${(Math.abs(m.m)/enb*100).toFixed(0)}%"></span></span>
+      <span class="deger">${m.m>0?"+":""}${m.m.toFixed(2)}</span></div>`).join("")+
+    `<div class="usul">Asalet × hız × açısallık (gerçek mundan konum) × görünürlük × deklinasyon. Retrograd işareti çevirir: itici kütle.</div>`,"kutleler");
+
+  let ek="";
+  if(v2.mercekleme.length)ek+=kart("Mercekleme",
+    v2.mercekleme.slice(0,4).map(l=>kv(l.gezegen+(l.cift_goruntu?" ★":""),l.gercek+" → "+l.gorunen)).join(""),
+    v2.mercekleme.some(l=>l.cift_goruntu)?"★ Einstein halkası: bu tema hayatta iki ayrı yerde belirir ve kişi ikisini aynı şey olarak görmez.":null);
+  if(v2.yapisal_ikizler.length)ek+=kart("Yapısal ikizler",
+    v2.yapisal_ikizler.slice(0,4).map(t=>kv(t.a+" ↔ "+t.b,"kapı "+t.kapi_a+"/"+t.kapi_b+" · H"+t.hamming)).join(""),
+    "Açı yokken bile bir çizgi farkıyla bağlı çiftler.");
+  const anlamli=v2.oz_modul_spektrumu.filter(s=>s.fdr);
+  ek+=kart("Öz-modül spektrumu",
+    (anlamli.length?anlamli:v2.oz_modul_spektrumu.slice(0,3))
+      .map(s=>kv("M = "+s.M+"°","R "+s.R+" · p "+s.p+(s.fdr?" ✓":""))).join(""),
+    anlamli.length?"FDR'den geçen modüller. Uranyen 90° bu listede yoksa kişinin dial'ı 90 değildir."
+                  :"Hiçbir zirve FDR eşiğini geçmedi — bu haritada baskın öz-modül yok.");
+  if(v2.asal_acilar.length)ek+=kart("Asal açılar",
+    v2.asal_acilar.slice(0,4).map(a=>kv(a.a+" — "+a.b,a.kat+"×(360/"+a.asal+") = "+a.aci+"°")).join(""),
+    "İndirgenemez açılar: hiçbir alt harmoniğe bölünmez.");
+  ek+=kart("Kurtarıcı adayları",
+    (v2.kurtarici||[]).map(k=>kv(k.gezegen,k.aci+"° · sapma "+k.sapma+"°")).join(""),
+    "Altın açı 137.508°: tekrar etmeyen tek bölüm — döngüden çıkış kanalı.");
+  H+=blok(6,"Alanın kenarları",`<div class="kartlar">${ek}</div>`,"kenarlar");
+
+  /* ---- v3.0: alan topolojisi ---- */
+  const at=v2.alan_topolojisi||{};
+  if(at && !at.hata){
+    const hv=at.havza||{}, ey=at.esik_yuksekligi||{}, hi=at.himmet||{}, kl=at.kalicilik||{};
+    let T="";
+    T+=kart("Havza tayini · nerede yaşıyorsun",
+      (hv.gostergeler||[]).map(g=>kv(g.gosterge+" "+g.konum,g.havza)).join("")+
+      kv("Baskın havza",hv.yasanan_havza||"—"),hv.yorum,hv.yontem);
+    if(!ey.hata)T+=kart("Eşik yüksekliği · himmet",
+      kv("Su bölümü",ey.su_bolumu)+kv("Berzah'tan sapma",ey.berzahtan_sapma+"°")+
+      kv(ey.sol.havza+" tarafı",ey.sol.bariyer+"  (or. "+ey.sol.oransal+")")+
+      kv(ey.sag.havza+" tarafı",ey.sag.bariyer+"  (or. "+ey.sag.oransal+")")+
+      kv("Çıkışı kolay yön",ey.kolay_yon),
+      "Bir havzadan ötekine geçmek Φ bakımından inilmesi gereken miktardır — "+
+      "aktivasyon enerjisinin karşılığı. İki taraf farklıysa bir yönden çıkmak diğerinden zordur.");
+    if(hi && !hi.hata)T+=kart("Dayanıklılık ve geçirgenlik",
+      kv("Dayanıklılık",hi.dayaniklilik+" · "+hi.dilim)+
+      kv("Ortalama bariyer",hi.ortalama_bariyer)+
+      kv("En düşük",hi.en_dusuk.ay+" · "+hi.en_dusuk.bariyer)+
+      (hi.gecirgenlik_pencereleri||[]).slice(0,4).map(x=>
+        kv("Pencere "+x.ay,"bariyer "+x.bariyer)).join(""),
+      hi.band,hi.yontem);
+    if(kl.ozellikler)T+=kart("Kalıcılık · hangi tepe gerçek",
+      (kl.ozellikler||[]).slice(0,6).map(o=>
+        kv(o.konum,(o.oransal!=null?o.oransal:"∞")+" · "+o.sinif)).join("")+
+      kv("Yapısal özellik",kl.yapisal_sayi+" / "+kl.tepe_sayisi),
+      null,kl.yontem);
+    H+=blok(7,"Alan topolojisi · havza, eşik, kalıcılık",
+      `<div class="kartlar">${T}</div>`,"topoloji");
+  }
+
+  /* ---- v3.9: Hudûd-ı Felek — deklinasyon ve küresel alan ---- */
+  const hf=d.hudud_felek||{};
+  if(hf && !hf.hata){
+    const pa=hf.paralel||{}, hd=hf.hudud_disi||{}, ka=hf.kuresel_alan||{};
+    const kk=ka.kuresel_KD||{}, kb=ka.kuresel_berzah||{};
+    let HH="";
+    HH+=kart("Gizli bağlar · deklinasyon",
+      (pa.gizli_baglar||[]).slice(0,6).map(x=>
+        kv(x.a+" "+(x.tur==="paralel"?"∥":"⊼")+" "+x.b, x.orb+"° · "+x.dekl_a+" / "+x.dekl_b)).join("")
+      || "<p>Gizli bağ yok.</p>", pa.okuma, pa.yontem);
+    HH+=kart("Tüm deklinasyon temasları",
+      (pa.temaslar||[]).slice(0,8).map(x=>
+        kv(x.a+" "+(x.tur==="paralel"?"∥":"⊼")+" "+x.b,
+           x.orb+"°"+(x.boylam_acisi?" · "+x.boylam_acisi:" · gizli"))).join("")
+      || "<p>Temas yok.</p>",
+      "∥ paralel: aynı yönde çalışırlar. ⊼ karşıt-paralel: birbirini dengeler.");
+    HH+=kart("Hudûd dışı",
+      kv("Eğiklik",hd.egiklik+"°")+
+      ((hd.hudud_disi||[]).map(x=>kv(x.cisim,x.dekl+"° · "+x.asim+"° aşım ("+x.yon+")")).join(""))+
+      ((hd.sinirdakiler||[]).map(x=>kv(x.cisim+" (sınırda)",x.dekl+"° · "+x.asim+"°")).join("")),
+      hd.okuma, hd.yontem);
+    HH+=kart("Küresel alan · Φ(α,δ)",
+      kv("Küresel Kara Delik",(kk.ekliptik_boylam||"—")+(kk.ev?" · "+kk.ev+". ev":""))+
+      kv("Boylam Kara Deliği",(ka.boylam_KD||{}).konum||"—")+
+      kv("Sapma",(ka.sapma_derece!=null?ka.sapma_derece:"—")+"°")+
+      kv("En yakın cisim",(kk.en_yakin_cisim||"—")+" ("+(kk.en_yakin_ayrim||"—")+"°)")+
+      (kb.ekliptik_boylam?kv("Küresel eşik",kb.ekliptik_boylam+" · "+kb.iki_deniz):""),
+      ka.yorum, ka.yontem);
+    H+=blok(8,"Hudûd-ı Felek · deklinasyon ve küresel alan",
+      `<div class="kartlar">${HH}</div>
+       <p class="ipucu">${esc(hf.uyari||"")}</p>`,"hudud");
+  }
+
+  /* ---- v3.1: Şi'râ çevrimi ---- */
+  const sc=d.sira_cevrimi||{};
+  if(sc && !sc.hata){
+    const sa=sc.sira_a||{}, sb=sc.sira_b||{}, on=sc.oneriler||{};
+    const ALAN=[["fikir","Fikir"],["dusunce","Düşünce"],["duygu","Duygu"],["plan","Plan"],
+                ["aliskanliklar","Alışkanlıklar"],["kararlilik","Kararlılık"],
+                ["yasam_tarzi","Yaşam tarzı"],["degisim","Değişim"]];
+    const d0=sb.dogumda||{}, n0=sb.bugun||{};
+    // yörünge şeridi: ayrıklık 0.41 → 1.59 aralığında iki imleç
+    const kon=v=>((v-0.409)/(1.591-0.409)*100).toFixed(1);
+    H+=blok(9,"Şi'râ Çevrimi · Tarık nefesi",`
+      <p class="ipucu" style="margin-top:0">${esc(sc.aciklama)}</p>
+      <div class="sira-serit">
+        <div class="sira-yol">
+          <span class="sira-im dogum" style="left:${kon(d0.ayriklik)}%" title="doğum"></span>
+          <span class="sira-im simdi" style="left:${kon(n0.ayriklik)}%" title="bugün"></span>
+        </div>
+        <div class="terazi-etiket"><span>Perigeon · en yakın</span><span>Apogeon · en uzak</span></div>
+      </div>
+      <div class="kartlar" style="margin-top:22px">
+        ${kart("Şi'râ A · görünen",kv("Doğumda",(sa.dogumda||{}).konum)+
+          kv("Bugün",(sa.bugun||{}).konum)+kv("Presesyon kayması",sa.presesyon_kaymasi+"°")+
+          kv("Menzil",(sc.menzil||{}).no+" · "+(sc.menzil||{}).ad),
+          (sc.temaslar||[]).length?"Natal temas: "+sc.temaslar.map(t=>t.cisim+" "+t.tur+" ("+t.orb+"°)").join(", "):"Natal cisimlerle dar orbda temas yok.")}
+        ${kart("Şi'râ B · görünmeyen",
+          kv("Doğum fazı",d0.faz+" · "+d0.ceyrek)+kv("Doğum ayrıklığı",d0.ayriklik)+
+          kv("Bugünkü faz",n0.faz+" · "+n0.ceyrek)+kv("Bugünkü ayrıklık",n0.ayriklik)+
+          kv("Yön",n0.yaklasiyor?"yaklaşıyor — kapanma":"uzaklaşıyor — açılma")+
+          kv("Sonraki perigeon",n0.sonraki_perigeon),
+          "P = "+(sb.yorunge||{}).P_yil+" yıl · e = "+(sb.yorunge||{}).e+" · "+(sb.yorunge||{}).kaynak)}
+        ${kart("Tarık dönüşü",kv("Tam dönüş",(sc.tarik_donusu||{}).tam_donus_yillari.join(" · "))+
+          kv("Yarı dönüş",(sc.tarik_donusu||{}).yari_donus),(sc.tarik_donusu||{}).not)}
+        ${sc.yildizname?kart("Osmanlı yıldıznâmesi",
+          kv("Ebced",sc.yildizname.ebced)+kv("Yıldız burcu",sc.yildizname.burc)+
+          kv("Tabiat",sc.yildizname.tabiat),sc.yildizname.aciklama,sc.yildizname.yontem):""}
+      </div>
+      <div class="sira-oneri">
+        ${ALAN.filter(([k])=>on[k]).map(([k,ad])=>`
+          <div class="oneri-kutu">
+            <div class="oneri-bas"><span>${esc(ad)}</span><i>${esc(on[k].olcum)}</i></div>
+            <p class="oneri-durum">${esc(on[k].durum)}</p>
+            <p class="oneri-eylem">${esc(on[k].oneri)}</p>
+          </div>`).join("")}
+      </div>
+      <p class="ipucu">${esc(sc.uyari)}</p>`,"sira");
+  }
+
+  /* ---- v3.0: yürüyen Berzah (istek üzerine) ---- */
+  H+=blok(10,"Yürüyen Berzah · çatallanma takvimi",`
+    <p class="ipucu" style="margin-top:0">Transitler alana kütle ekledikçe karar eşiği
+      yer değiştirir. Bu tarama eşiğin yörüngesini ve <b>çatallanma</b> anlarını çıkarır:
+      bir seçeneğin açıldığı ya da kapandığı tarihleri.</p>
+    <div class="dinamik-arac">
+      <label><span class="etiket">Ufuk</span>
+        <select id="dinYil"><option value="12">12 yıl</option>
+          <option value="24" selected>24 yıl</option><option value="40">40 yıl</option></select></label>
+      <button type="button" class="indir" id="dinBtn">Yörüngeyi tara</button>
+    </div>
+    <div id="dinSonuc"></div>`,"dinamik");
+
+  const eks=kb.m66_67_kabz_bast.eksen, net=eks.net_egrilik;
+  const konum=Math.max(1,Math.min(99,50+net*2.2));
+  H+=blok(11,"Kabz / Bast · modül 66–74",`
+    <div class="terazi"><span class="dolgu" style="left:50%;width:${Math.abs(konum-50).toFixed(1)}%;${konum<50?'transform:translateX(-100%)':''}"></span><span class="ibre" style="left:calc(${konum.toFixed(1)}% - 1.5px)"></span></div>
+    <div class="terazi-etiket"><span>Kabz</span><span>Eşik</span><span>Bast</span></div>
+    <p style="margin:16px 0 0;font-size:15.5px">${esc(eks.kutup)} — Σκ·m = ${esc(net)}</p>
+    <div class="kartlar" style="margin-top:26px">
+      ${kb.m68_einstein_rosen.length?kart("Birincil köprü (m68)",
+        kb.m68_einstein_rosen.slice(0,3).map(x=>kv(x.kabz+" → "+x.bast,"güç "+x.guc)).join(""),
+        kb.m68_einstein_rosen[0].cumle):""}
+      ${kart("Kuramoto & LQC (m70·m72)",
+        kv("Faz uyumu C",kb.m70_kuramoto.C)+kv("ρ/ρc",kb.m72_lqc.rho_orani)+
+        kv("Durum",kb.m72_lqc.durum)+kv("Anlık sıçrama",kb.m73_anlik_sicrama))}
+      ${kart("528 Hz imza (m71)",
+        kv("Kök ton",kb.m71_528hz.kok_ton)+kv("Frekans",kb.m71_528hz.kok_hz+" Hz")+
+        kv("Pürüzlülük",kb.m71_528hz.puruzluluk))}
+      ${kb.m69_ufuk_bogaz.length?kart("Ufuk / boğaz (m69)",
+        kb.m69_ufuk_bogaz.slice(0,4).map(x=>kv(x.cisim,x.isaret.join(", "))).join("")):""}
+      ${kb.solar_return?kart("Solar Return "+kb.solar_return.yil,
+        kv("Δ eğrilik",kb.solar_return.delta_egrilik)+kv("Yön",kb.solar_return.yon)+
+        kv("Köprü yılı",kb.solar_return.kopru_yili?"EVET":"hayır")):""}
+      ${kb.m74_gecit.pencereler.length?kart("Tayy-i Mekân (m74)",
+        kb.m74_gecit.pencereler.slice(0,5).map(w=>kv(w.tarih,"geçit "+w.gecit_skoru)).join(""),
+        null,"Geçit skoru = 0.45·sıçrama + 0.30·C + 0.25·(ρ/ρc)"):""}
+    </div>`,"kabzbast");
+
+  const D=[];
+  D.push(kart("Kader Rezonans Noktası",kv("KRN",dn.krn.KRN.konum)+kv("Ev",say(dn.krn.KRN.ev))+
+    kv("Anti-KRN",dn.krn.Anti_KRN.konum)+kv("Skor",dn.krn.skor+" · "+dn.krn.seviye),null,dn.krn.yontem));
+  D.push(kart("Vahdet Noktası",kv("Nokta",dn.vahdet.vahdet_noktasi?dn.vahdet.vahdet_noktasi.konum:"—")+
+    kv("R indeksi",dn.vahdet.R_indeksi)+kv("Baskın harmonik","H"+dn.vahdet.baskin_harmonik.H),dn.vahdet.rejim));
+  D.push(kart("Mizan Alanı",
+    (dn.mizan.sekineler.slice(0,3).map(s=>kv("Sekîne",s.konum)).join(""))+
+    (dn.mizan.berzahlar.slice(0,2).map(s=>kv("Berzah",s.konum)).join("")),
+    "Tepeler makam, çukurlar eşiktir."));
+  D.push(kart("Asabiyye Matrisi",
+    kv("Bağlılık dilimi","%"+dn.asabiyye.yuzdelik)+kv("λ₂ (Fiedler)",dn.asabiyye.ic_baglilik_lambda2)+
+    kv("Bağ sayısı",dn.asabiyye.kenar_sayisi+" / 45")+kv("Blok",dn.asabiyye.ada_sayisi)+
+    kv("Reis",dn.asabiyye.reis)+kv("Menteşe",dn.asabiyye.mentese)+
+    (dn.asabiyye.yalnizlar&&dn.asabiyye.yalnizlar.length?kv("Yalnız",dn.asabiyye.yalnizlar.join(", ")):"")+
+    (dn.asabiyye.en_guclu_baglar||[]).slice(0,3).map(e=>kv(e.a+" – "+e.b,e.aci+" "+e.orb+"°")).join(""),
+    dn.asabiyye.yorum+" · Fay hattı: "+(dn.asabiyye.fay_hatti.kamp_A||[]).join(", ")+" ↔ "+(dn.asabiyye.fay_hatti.kamp_B||[]).join(", ")));
+  D.push(kart("Arş Ekseni",kv("Eğim",dn.ars_ekseni.egim_derece+"°")+
+    kv("Çıkıntı",dn.ars_ekseni.cikinti.cisim),dn.ars_ekseni.yon));
+  D.push(kart("Felek Saati",dn.felek_saati.en_yavas_saatler.slice(0,4)
+    .map(c=>kv(c.cift,c.periyot_yil+" yıl"+(c.kavusum_efemeris?" · "+c.kavusum_efemeris:""))).join(""),
+    dn.felek_saati.rezonant_kilitler.length?"Rezonant kilit: "+dn.felek_saati.rezonant_kilitler[0].oran:null));
+  D.push(kart("Ayna Ekseni",kv("Eksen",dn.ayna_ekseni.eksen.konum)+
+    kv("Simetri",dn.ayna_ekseni.simetri_skoru)+kv("Gizli ikiz",dn.ayna_ekseni.gizli_ikizler.length),
+    dn.ayna_ekseni.gizli_ikizler.length?dn.ayna_ekseni.gizli_ikizler.map(t=>t.a+"↔"+t.b).join(", "):null));
+  D.push(kart("Devr-i Daim",(dn.devri_daim.tecdid_pencereleri||[]).slice(0,4)
+    .map(t=>kv(t.tarih,"%"+t.benzerlik)).join(""),"Desenin gökte yeniden kurulduğu yıllar."));
+  D.push(kart("Nokta-i Süveyda",kv("Süveyda",dn.suveyda.suveyda.konum)+
+    kv("Kalp–küll farkı",dn.suveyda.kalp_kull_farki+"°")+kv("Çeken aykırı",dn.suveyda.ceken_aykiri),
+    dn.suveyda.yorum));
+  D.push(kart("Mizâc Pusulası",kv("Baskın hılt",dn.mizac_pusulasi.baskin_hilt)+
+    Object.entries(dn.mizac_pusulasi.bunye_m0).map(([k,v])=>kv(k,v)).join(""),
+    dn.mizac_pusulasi.bakim_aylari.length?"Bakım ayları: "+dn.mizac_pusulasi.bakim_aylari.slice(0,4).join(", "):null));
+  D.push(kart("Vuslat Kapıları",(dn.vuslat_kapilari.vuslat_kapilari||[]).slice(0,4)
+    .map(g=>kv(g.tarih,g.faz+" · "+g.puan)).join("")||"<p>Ufukta kapı yok.</p>"));
+  D.push(kart("İkbal Merdiveni",kv("Zirve",dn.ikbal_merdiveni.zirve.ay+" · "+dn.ikbal_merdiveni.zirve.irtifa)+
+    kv("Konsolidasyon",dn.ikbal_merdiveni.konsolidasyon.ay)+
+    (dn.ikbal_merdiveni.muhur_tarihleri||[]).slice(0,3).map(m=>kv(m.tarih,m.muhur)).join("")));
+  D.push(kart("Sahib-Kırân",(dn.sahib_kiran.pencereler||[]).slice(0,4)
+    .map(w=>kv(w.ay,w.tip.replace("Kırân-ı ",""))).join("")||"<p>Kesişen pencere yok.</p>",
+    "Kavuşan gezegenler değil, kavuşan takvimler."));
+  D.push(kart("Nokta-i İcâbet",kv("İcâbet",dn.nokta_i_icabet.icabet.konum)+
+    kv("Ev",say(dn.nokta_i_icabet.icabet.ev))+kv("İbtilâ",dn.nokta_i_icabet.ibtila.konum),
+    dn.nokta_i_icabet.icabet.anlam));
+  D.push(kart("Nokta-i Noksan",kv("Noksan",dn.nokta_i_noksan.noksan.konum)+
+    kv("Unsur",dn.nokta_i_noksan.noksan.unsur)+kv("Derinlik",dn.nokta_i_noksan.noksan.derinlik+" · "+dn.nokta_i_noksan.noksan.derinlik_ad),
+    dn.nokta_i_noksan.anlam));
+  D.push(kart("Sevk-i Felek v2",kv("Merkez",dn.sevk_i_felek_v2.merkez.konum)+
+    kv("dR/dt",dn.sevk_i_felek_v2.kabz_bast_ekseni.dR_dt)+
+    kv("Dümenci",dn.sevk_i_felek_v2.dumenci)+kv("Lenger",dn.sevk_i_felek_v2.lenger),
+    dn.sevk_i_felek_v2.faz_portresi));
+  H+=blok(12,"Deneme modülleri · 16 teknik",`<div class="kartlar">${D.join("")}</div>`,"deneme");
+
+  const lab=kd_.kadim_lab, hv=kd_.huviyet_muhru, it=kd_.isim_tecellisi;
+  let K=kart("Hüviyet Mührü",kv("Bütünlük",hv.butunluk_endeksi)+kv("Gerilim",hv.gerilim_endeksi)+
+    kv("Kimlik",hv.muhur_kimligi.split(" ")[0]),hv.muhur_kimligi);
+  K+=kart("Hyleg & hudûd",kv("Hyleg adayı",lab.hyleg.aday)+kv("Konum",lab.hyleg.konum)+
+    kv("Ev",lab.hyleg.ev),lab.etik_ilke);
+  K+=kart("Kırân-ı Ekber",kv("Sıradaki kavuşum",lab.kiran_i_ekber.siradaki_kavusum||"—")+
+    kv("Konum",lab.kiran_i_ekber.siradaki_kavusum_konum||"—")+
+    kv("Unsur devri",lab.kiran_i_ekber.unsur_devri||"—")+
+    kv("Şahsî ev",say(lab.kiran_i_ekber.sahsi_ev)),lab.kiran_i_ekber.not);
+  if(lab.tasyir&&lab.tasyir.length)K+=kart("Tasyîr",lab.tasyir.slice(0,5)
+    .map(t=>kv(t.yonlendirilen+" → "+t.vaad_edici,t.yil+" · "+t.yas+" yaş")).join(""),
+    "Sembolik 1°/yıl yönlendirme.");
+  if(lab.ihtiyarat_30gun&&lab.ihtiyarat_30gun.length)K+=kart("İhtiyârât · 30 gün",
+    lab.ihtiyarat_30gun.slice(0,5).map(i=>kv(i.tarih,i.kalite.split(" ")[0])).join(""));
+  if(it)K+=kart("İsim Tecellîsi",kv("Ebced",it.ebced.ebced)+kv("İsim derecesi",it.isim_derecesi.konum)+
+    kv("Ev",say(it.isim_derecesi.ev))+kv("Vahdet hizası",it.vahdet_hizasi_derece+"°"),it.mizan_konumu);
+  H+=blok(13,"Kadim katman",`<div class="kartlar">${K}</div>`,"kadim");
+
+  H+=blok(14,"Human Design",`<div class="kartlar">
+      ${kart(hd.tip.tr,kv("Strateji",hd.strateji)+kv("Profil",hd.profil)+kv("Tanım",hd.tanim)+
+        kv("Kanal sayısı",hd.kanallar.length),hd.otorite.tr)}
+      ${kart("Merkezler",kv("Tanımlı",hd.tanimli_merkezler.join(", ")||"—")+
+        kv("Açık",hd.acik_merkezler.join(", ")||"—"),
+        hd.kanallar.length?"Kanallar: "+hd.kanallar.join(" · "):null)}
+      ${kart("Not-self tuzakları",hd.not_self_tuzaklari.map(t=>kv(t.tuzak,"")).join(""),
+        hd.not_self_tuzaklari.map(t=>t.aciklama).join(" "))}
+    </div>`,"hd");
+
+  H+=blok(15,"Ham veri",
+    kv("An",d.girdi.an)+kv("UTC ofseti",(d.girdi.tz>=0?"+":"")+d.girdi.tz)+
+    kv("Saat dilimi kaynağı",d.girdi.tz_kaynak)+kv("Ev sistemi",d.girdi.ev_sistemi)+
+    `<button class="indir" id="indirBtn">JSON indir</button>`,"hamveri");
+
+  H+=sohbetBlogu(16);
+  $("sonuc").innerHTML=H;
+  sohbetKur(); aiDugmeleriBagla(); halkaBagla();
+  if($("dinBtn"))$("dinBtn").onclick=dinamikTara;
+  gezinmeKur(); yukariKur(); kisiselUygula(d);
+  document.getElementById("indirBtn").onclick=()=>{
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:"application/json"}));
+    a.download="berzah-"+(d.girdi.ad||"harita").replace(/\s+/g,"-").toLowerCase()+".json";
+    a.click();URL.revokeObjectURL(a.href);
+  };
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+====================================================================
+ ZIC v4.0 — RENDER ORTAM DEGISKENLERI (ENVIRONMENT)
+====================================================================
+Render -> servisiniz -> Environment -> Add Environment Variable
+
+--------------------------------------------------------------------
+ 1) ZORUNLU
+--------------------------------------------------------------------
+AI_BASE_URL          https://api.quatarly.cloud
+AI_API_KEY           <gateway anahtariniz>
+
+--------------------------------------------------------------------
+ 2) SIDDETLE ONERILEN
+--------------------------------------------------------------------
+ZIC_TRUST_PROXY      1
+     Render vekil arkasindadir. Verilmezse tum istekler ayni kaynaktan
+     geliyormus gibi gorunur ve mesru kullanicilar birbirinin hiz
+     kotasini yer.
+
+ADMIN_SIFRE          <yonetici parolaniz>
+     Verilmezse "Yonetici" girisi korumasizdir. Giris ekrani bunu
+     acikca soyler.
+
+ZIC_ERISIM_ANAHTARI  <site anahtari>
+     Tum siteyi kapatir. Giris:  https://<servis>.onrender.com/?anahtar=XXX
+     API cagrisinda "x-zic-anahtar" basligi da kabul edilir.
+     /healthz her zaman acik kalir (Render saglik kontrolu).
+     NEDEN: servis herkese acik bir URL'de durur ve her analiz AI
+     kotasi harcar.
+
+--------------------------------------------------------------------
+ 3) MODEL (genelde gerekmez)
+--------------------------------------------------------------------
+AI_MODEL             <model adi>
+     BOS BIRAKIN. Bos ise gateway listesindeki modeller sirayla
+     denenir; plan bir modele kapaliysa (403 permission_error) o model
+     kara listeye alinip SIRADAKI denenir. "MiniMax-M2 is not
+     available on the tok5 plan" hatasi boyle cozuldu.
+     Belirli bir model istiyorsaniz yazin.
+
+AI_PROTOCOL          auto | openai | anthropic     (varsayilan auto)
+AI_PATH              /v1/chat/completions          (yolu elle ezmek icin)
+AI_TIMEOUT           120                           (saniye)
+AI_TOTAL_BUDGET      210    (otomatik devam turlarinin toplam suresi)
+
+--------------------------------------------------------------------
+ 4) GUVENLIK INCE AYARI (istege bagli)
+--------------------------------------------------------------------
+CORS_ORIGINS         (bos)  Varsayilan kapali. Baska bir siteden API
+                            cagiracaksaniz: https://siteniz.com
+ZIC_PROXY_HOPS       1      Guvenilen vekil sayisi
+ZIC_LIMIT_AUTH            5/900     parola: 15 dakikada 5
+ZIC_LIMIT_AUTH_KURESEL   20/900     IP'den bagimsiz kuresel tavan
+ZIC_LIMIT_AI             30/3600    AI cagrilari: saatte 30
+ZIC_LIMIT_AGIR           60/3600    agir hesaplar: saatte 60
+     Bicim: izin/saniye.  "0/0" o kovayi kapatir (yalniz test icin).
+
+--------------------------------------------------------------------
+ 5) PYTHON
+--------------------------------------------------------------------
+PYTHON_VERSION       3.11.11   (istege bagli)
+     Repodaki .python-version dosyasi zaten bunu saglar.
+     O DOSYAYI SILMEYIN: silinirse Render Python 3.14 secer,
+     pydantic-core icin tekerlek bulunmaz, Rust derlemesi baslar ve
+     build coker.
+
+--------------------------------------------------------------------
+ KURULUM SONRASI DOGRULAMA
+--------------------------------------------------------------------
+1. https://<servis>.onrender.com/healthz
+      efemeris kipi ve se1 dosyalarinin varligi
+2. https://<servis>.onrender.com/api/v1/ai-health
+      "durum":"BAGLANDI", "calisan_model", "erisilemeyen" listesi
+3. https://<servis>.onrender.com/api/v1/ai-models
+      plan kapali modeller "erisilemez":true ile isaretli gelir
+====================================================================
